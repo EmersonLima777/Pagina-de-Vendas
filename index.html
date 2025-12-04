@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedido de Pão de Queijo</title>
+
+  <style>
+    body { background:#f7f7f7; font-family:Arial; padding:20px; }
+    .box { background:#fff; padding:20px; border-radius:10px; max-width:500px; margin:auto; box-shadow:0 0 10px #ccc; }
+    input, select { width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #bbb; }
+    button { width:100%; padding:12px; background:#2196f3; color:#fff; border:none; border-radius:8px; font-size:16px; cursor:pointer; }
+    button:hover { background:#0f7ae5; }
+    .itemRow { display:flex; gap:10px; margin-bottom:10px; }
+    .itemRow select, .itemRow input { flex:1; }
+  </style>
+</head>
+
+<body>
+<div class="box">
+
+<h2>🍞 Bem-vindo ao nosso formulário de pedidos!</h2>
+<p>Obrigado por apoiar nossa venda de Pão de Queijo! Todo valor arrecadado será usado para realizarmos uma viagem a Minas Gerais para visitar nossos familiares. 💛</p>
+<hr>
+
+<h3>Dados de Contato</h3>
+<input id="nome" placeholder="Nome Completo">
+<input id="telefone" placeholder="Número de Telefone">
+<input id="endereco" placeholder="Endereço de entrega">
+
+<h3>Pedido</h3>
+<div id="listaItens"></div>
+<button onclick="addItem()">Adicionar Item +</button>
+
+<h3>Total</h3>
+<p id="total">R$ 0,00</p>
+
+<h3>Pagamento</h3>
+<p><b>PIX (chave aleatória):</b><br> f09a9dfb-89c1-4f29-adbb-61bfdc94a0c3</p>
+
+<p>QR Code:</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=f09a9dfb-89c1-4f29-adbb-61bfdc94a0c3" width="200">
+
+<p><b>Envie o comprovante do PIX para:</b><br>
+📱 <b>WhatsApp: 31 98761-6316 – Emerson Rodrigues de Lima</b></p>
+
+<button onclick="enviarPedido()">Enviar Pedido</button>
+<p id="msg"></p>
+
+</div>
+
+<script>
+// ============================
+// PREÇOS
+// ============================
+let produtos = {
+  "trad": 29.90,
+  "mini": 29.90,
+  "rech_cost": 39.90,
+  "rech_fran": 39.90,
+  "rech_goi": 39.90,
+  "rech_req": 39.90,
+  "provol": 31.90,
+  "3queijo": 34.90
+};
+
+// ============================
+// ADICIONAR ITEM
+// ============================
+function addItem() {
+  let div = document.createElement("div");
+  div.className = "itemRow";
+
+  div.innerHTML = `
+    <select class="prod" onchange="calcular()">
+      <option value="trad">Pão de Queijo Tradicional - R$ 29,90</option>
+      <option value="mini">Pão de Queijo Mini - R$ 29,90</option>
+      <option value="rech_cost">Recheado Costelinha - R$ 39,90</option>
+      <option value="rech_fran">Recheado Frango - R$ 39,90</option>
+      <option value="rech_goi">Recheado Goiabada - R$ 39,90</option>
+      <option value="rech_req">Recheado Requeijão - R$ 39,90</option>
+      <option value="provol">Biscoito Provolone - R$ 31,90</option>
+      <option value="3queijo">Biscoito 3 Queijos - R$ 34,90</option>
+    </select>
+
+    <input type="number" class="qtde" min="1" value="1" onchange="calcular()">
+  `;
+
+  document.getElementById("listaItens").appendChild(div);
+  calcular();
+}
+
+// ============================
+// CALCULAR TOTAL + PROMOÇÕES
+// ============================
+function calcular() {
+  let itens = document.querySelectorAll(".itemRow");
+  let total = 0;
+
+  let countTrad = 0;
+  let countRech = 0;
+  let countProvol = 0;
+
+  itens.forEach(r => {
+    let prod = r.querySelector(".prod").value;
+    let q = parseInt(r.querySelector(".qtde").value);
+
+    if (prod === "trad" || prod === "mini") countTrad += q;
+    if (prod.startsWith("rech_")) countRech += q;
+    if (prod === "provol") countProvol += q;
+
+    total += produtos[prod] * q;
+  });
+
+  // ============================
+  // PROMOÇÕES
+  // ============================
+
+  // COMBO 4 RECHEADOS = 144,90
+  while (countRech >= 4) {
+    total -= (39.90 * 4 - 144.90);
+    countRech -= 4;
+  }
+
+  document.getElementById("total").innerText = "R$ " + total.toFixed(2);
+}
+
+// recálculo automático
+setInterval(calcular, 500);
+
+// ============================
+// ENVIAR PEDIDO
+// ============================
+async function enviarPedido() {
+
+  const nome = document.getElementById("nome").value;
+  const telefone = document.getElementById("telefone").value;
+  const endereco = document.getElementById("endereco").value;
+
+  let itens = [];
+  document.querySelectorAll(".itemRow").forEach(r => {
+    itens.push({
+      produto: r.querySelector(".prod").value,
+      qtde: r.querySelector(".qtde").value
+    });
+  });
+
+  let total = document.getElementById("total").innerText;
+
+  // === ENVIO PARA GOOGLE SHEETS ===
+  fetch("https://script.google.com/macros/s/AKfycbzKME9QBU6zCLcQWhwUCBs5s7oaa6MqAbFHPePYAJPgQ9_iVLmhW4Tj0GsPqpWdMhCp/exec", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ nome, telefone, endereco, itens, total })
+  });
+
+  // === MENSAGEM AUTOMÁTICA NO WHATSAPP ===
+  window.open(
+    `https://wa.me/5531987616316?text=Olá%20Emerson!%20Segue%20meu%20pedido:%0A%0A*Nome:*%20${nome}%0A*Tel:*%20${telefone}%0A*Endereço:*%20${endereco}%0A%0A*Itens:*%0A${encodeURIComponent(JSON.stringify(itens, null, 2))}%0A%0A*Total:*%20${total}%0A`,
+    "_blank"
+  );
+
+  document.getElementById("msg").innerText = "Pedido enviado com sucesso!";
+}
+</script>
+
+</body>
+</html>
