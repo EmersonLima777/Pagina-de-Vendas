@@ -1,0 +1,177 @@
+//SCRIPT PAG VENDAS
+window.onload = function () {
+    // MÁSCARA DE TELEFONE
+    document.getElementById("telefone").addEventListener("input", function () {
+        let v = this.value.replace(/\D/g, "");
+        if (v.length > 11) v = v.slice(0, 11);
+        if (v.length >= 2) v = "(" + v.slice(0, 2) + ") " + v.slice(2);
+        if (v.length >= 10) v = v.slice(0, 10) + "-" + v.slice(10);
+        this.value = v;
+    });
+
+    
+}
+// ADD ITEM
+function addItem() {
+    let div = document.createElement("div");
+    div.className = "itemRow";
+
+    div.innerHTML = `
+    <select class="prod">
+      <option value="trad">Tradicional - 29,90</option>
+      <option value="mini">Mini - 29,90</option>
+      <option value="rech_cost">Recheado Costela - 39,90</option>
+      <option value="rech_fran">Recheado Frango - 39,90</option>
+      <option value="rech_goi">Recheado Goiabada - 39,90</option>
+      <option value="rech_req">Recheado Requeijão - 39,90</option>
+      <option value="provol">Provolone - 31,90</option>
+      <option value="3queijo">3 Queijos - 34,90</option>
+    </select>
+
+    <input class="qtde" type="number" min="1" value="1">
+
+    <button class="removeBtn" onclick="this.parentElement.remove(); calcular();">X</button>
+  `;
+
+    document.getElementById("listaItens").appendChild(div);
+    calcular();
+}
+
+// CALCULAR TOTAL + PROMOÇÕES
+function calcular() {
+    // PREÇOS
+    let produtos = {
+        "trad": 29.90,
+        "mini": 29.90,
+        "rech_cost": 39.90,
+        "rech_fran": 39.90,
+        "rech_goi": 39.90,
+        "rech_req": 39.90,
+        "provol": 31.90,
+        "3queijo": 34.90
+    };
+    
+    let itens = document.querySelectorAll(".itemRow");
+    let total = 0;
+
+    let trad = 0;
+    let provol = 0;
+    let recheados = 0;
+
+    itens.forEach(r => {
+        const p = r.querySelector(".prod").value;
+        const q = Number(r.querySelector(".qtde").value);
+
+        if (p === "trad" || p === "mini") trad += q;
+        if (p === "provol") provol += q;
+        if (p.startsWith("rech_")) recheados += q;
+
+        total += produtos[p] * q;
+    });
+
+    // PROMOÇÕES
+    while (trad > 0 && recheados > 0) { total -= 9.90; trad--; recheados--; }
+    while (trad > 0 && provol > 0) { total -= 9.90; trad--; provol--; }
+    while (recheados >= 4) { total -= (39.90 * 4 - 139.90); recheados -= 4; }
+    while (provol > 0 && recheados > 0) { total -= 9.90; provol--; recheados--; }
+
+    document.getElementById("total").innerText = "R$ " + total.toFixed(2);
+}
+
+function mostrarTelaFinal() {
+    // Esconde o formulário inteiro
+    document.querySelector(".box").style.display = "none";
+
+    // Cria a tela final
+    const final = document.createElement("div");
+    final.id = "telaFinal";
+    final.style.maxWidth = "500px";
+    final.style.margin = "40px auto";
+    final.style.background = "#fff";
+    final.style.padding = "25px";
+    final.style.borderRadius = "12px";
+    final.style.boxShadow = "0 0 15px rgba(0,0,0,0.1)";
+    final.style.textAlign = "center";
+
+    final.innerHTML = `
+      <h2>🙏 Obrigado pelo seu pedido!</h2>
+      <p>Com carinho,<br><b>Emerson e Paola</b></p>
+      <hr>
+      <p><i>"O Senhor te abençoe e te guarde; o Senhor faça resplandecer o seu rosto sobre ti."</i></p>
+      <p><b>– Números 6:24-25 (ACF)</b></p>
+
+      <button id="novoPedidoBtn" 
+        style="margin-top:20px; padding:12px 25px; border:none;
+               background:#2196f3; color:white; border-radius:8px; cursor:pointer;
+               font-size:16px;">
+        Fazer novo pedido
+      </button>
+  `;
+
+    document.body.appendChild(final);
+
+    // Botão novo pedido
+    document.getElementById("novoPedidoBtn").onclick = () => {
+        final.remove();
+        resetFormulario();
+        document.querySelector(".box").style.display = "block";
+    };
+}
+
+function resetFormulario() {
+    document.getElementById("nome").value = "";
+    document.getElementById("telefone").value = "";
+    document.getElementById("endereco").value = "";
+    document.getElementById("listaItens").innerHTML = "";
+    document.getElementById("total").innerText = "R$ 0,00";
+}
+
+
+setInterval(calcular, 400);
+
+// ENVIAR PEDIDO
+async function enviarPedido() {
+
+    const nome = document.getElementById("nome").value;
+    const telefone = document.getElementById("telefone").value;
+    const endereco = document.getElementById("endereco").value;
+
+    let itens = [];
+    let listaTexto = "";
+
+    document.querySelectorAll(".itemRow").forEach(r => {
+        let prod = r.querySelector(".prod").value;
+        let qtde = r.querySelector(".qtde").value;
+
+        itens.push({ produto: prod, qtde });
+
+        listaTexto += `• ${prod} — ${qtde} un.\n`;
+    });
+
+    let total = document.getElementById("total").innerText;
+
+    // ENVIO PARA APPS SCRIPT
+    fetch("https://script.google.com/macros/s/AKfycbzKME9QBU6zCLcQWhwUCBs5s7oaa6MqAbFHPePYAJPgQ9_iVLmhW4Tj0GsPqpWdMhCp/exec", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ nome, telefone, endereco, itens, total })
+    });
+
+    // WHATSAPP ORGANIZADO
+    const msg = encodeURIComponent(
+        `📦 *Novo Pedido!*
+
+👤 *Nome:* ${nome}
+📱 *Telefone:* ${telefone}
+🏠 *Endereço:* ${endereco}
+
+🛒 *Itens:*
+${listaTexto}
+
+💰 *Total:* ${total}
+
+Obrigado!`
+    );
+    window.open(`https://wa.me/5531987616316?text=${msg}`, "_blank");
+    mostrarTelaFinal();
+}
