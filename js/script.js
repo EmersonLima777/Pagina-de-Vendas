@@ -1,5 +1,8 @@
 //SCRIPT PAG VENDAS
+let calculando = true;
+
 window.onload = function () {
+    document.getElementById("loader").style.display = "block";
     // MÁSCARA DE TELEFONE
     document.getElementById("telefone").addEventListener("input", function () {
         let v = this.value.replace(/\D/g, "");
@@ -40,6 +43,8 @@ function addItem() {
 // CALCULAR TOTAL + PROMOÇÕES
 function calcular() {
     // PREÇOS
+    calculando = true;
+
     let promoAplicada = false;
     let produtos = {
         "trad": 31.90,
@@ -103,6 +108,16 @@ function calcular() {
     }
     document.getElementById("promoAtiva").style.display = promoAplicada ? "block" : "none";
     document.getElementById("total").innerText = "R$ " + total.toFixed(2);
+
+    const econ = document.getElementById("economia");
+
+    if (economia > 0) {
+        econ.style.display = "inline-block";
+        econ.innerText = `Você economizou R$ ${economia.toFixed(2)}`;
+    } else {
+        econ.style.display = "none";
+    }
+    calculando = false;
 }
 
 function mostrarTelaFinal() {
@@ -158,6 +173,10 @@ setInterval(calcular, 400);
 
 // ENVIAR PEDIDO
 async function enviarPedido() {
+    if (calculando) {
+        alert("⏳ Aguarde o cálculo do pedido.");
+        return;
+    }
     if (document.querySelectorAll(".itemRow").length === 0) {
         alert("⚠️ Adicione pelo menos um item ao pedido.");
         return;
@@ -211,5 +230,6 @@ ${listaTexto}
 Obrigado!`
     );
     window.open(`https://wa.me/5531987616316?text=${msg}`, "_blank");
+    document.getElementById("loader").style.display = "none";
     mostrarTelaFinal();
 }

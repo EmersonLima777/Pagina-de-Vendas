@@ -9,7 +9,7 @@
       background: #fff;
       padding: 0;
       border-radius: 12px;
-      max-width: 80%;
+      max-width: 95%;
       margin: auto;
       overflow: hidden;
       box-shadow: 0 0 10px #aaa;
@@ -121,6 +121,16 @@
       animation: pulse 0.4s ease-in-out;
     }
 
+    .economia {
+      background: #28a745;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
     @keyframes pulse {
       from {
         transform: scale(0.97);
@@ -132,8 +142,35 @@
         opacity: 1;
       }
     }
+    
+    @media(max-width: 480px) {
+      body {
+        padding: 10px;
+      }
 
-    @media(max-width:480px) {
+      h2 {
+        font-size: 22px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      input,
+      select {
+        font-size: 18px;
+        padding: 14px;
+      }
+
+      button {
+        font-size: 18px;
+        padding: 16px;
+      }
+
+      .qtde {
+        width: 100%;
+      }
+
       .itemRow {
         flex-direction: column;
       }

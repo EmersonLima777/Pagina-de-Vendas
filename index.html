@@ -51,6 +51,7 @@
 
       <h3>Total</h3>
       <p id="total" style="font-size:20px;font-weight:bold;">R$ 0,00</p>
+      <p id="economia" class="economia" style="display:none;"></p>
 
       <div id="pagamento">
         <h3>Pagamento</h3>
@@ -59,7 +60,9 @@
 
         <img src="img/QrCodePix.png" width="200">
       </div>
-
+<div id="loader" style="display:none;text-align:center;margin-top:10px;">
+  ⏳ Enviando pedido...
+</div>
       <button style="background:#28a745;color:white;" onclick="enviarPedido()">Enviar Pedido</button>
 
       <p id="msg" style="text-align:center;margin-top:10px;font-weight:bold;"></p>
