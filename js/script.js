@@ -9,7 +9,7 @@ window.onload = function () {
         this.value = v;
     });
 
-    
+
 }
 // ADD ITEM
 function addItem() {
@@ -40,6 +40,7 @@ function addItem() {
 // CALCULAR TOTAL + PROMOÇÕES
 function calcular() {
     // PREÇOS
+    let promoAplicada = false;
     let produtos = {
         "trad": 31.90,
         "mini": 31.90,
@@ -50,7 +51,7 @@ function calcular() {
         "provol": 32.90,
         "3queijo": 35.90
     };
-    
+
     let itens = document.querySelectorAll(".itemRow");
     let total = 0;
 
@@ -70,18 +71,37 @@ function calcular() {
     });
 
     // PROMOÇÕES
-    //1 TRAD + 1 RECHE = 59,9
-    while (trad > 0 && recheados > 0) { total -= 11.90; trad--; recheados--; }
+    // 1 TRAD + 1 RECHE = 59,9
+    while (trad > 0 && recheados > 0) {
+        total -= 11.90;
+        trad--;
+        recheados--;
+        promoAplicada = true;
+    }
 
-    //1 TRAD + 1 PROV = 53,9
-    while (trad > 0 && provol > 0) { total -= 10.90; trad--; provol--; }
+    // 1 TRAD + 1 PROV = 53,9
+    while (trad > 0 && provol > 0) {
+        total -= 10.90;
+        trad--;
+        provol--;
+        promoAplicada = true;
+    }
 
-    //COMBO 4 RECHEADOS = 139,9
-    while (recheados >= 4) { total -= (39.90 * 4 - 139.90); recheados -= 4; }
+    // 4 RECHEADOS = 139,9
+    while (recheados >= 4) {
+        total -= (39.90 * 4 - 139.90);
+        recheados -= 4;
+        promoAplicada = true;
+    }
 
-    //1 PROV + 1 RECHE = 61,9
-    while (provol > 0 && recheados > 0) { total -= 10.90; provol--; recheados--; }
-
+    // 1 PROV + 1 RECHE = 61,9
+    while (provol > 0 && recheados > 0) {
+        total -= 10.90;
+        provol--;
+        recheados--;
+        promoAplicada = true;
+    }
+    document.getElementById("promoAtiva").style.display = promoAplicada ? "block" : "none";
     document.getElementById("total").innerText = "R$ " + total.toFixed(2);
 }
 
@@ -138,7 +158,18 @@ setInterval(calcular, 400);
 
 // ENVIAR PEDIDO
 async function enviarPedido() {
-
+    if (document.querySelectorAll(".itemRow").length === 0) {
+        alert("⚠️ Adicione pelo menos um item ao pedido.");
+        return;
+    }
+    if (!nome || !telefone || !endereco) {
+        alert("⚠️ Preencha todos os campos obrigatórios.");
+        return;
+    }
+    if (telefone.length < 14) {
+        alert("⚠️ Informe um telefone válido com DDD.");
+        return;
+    }
     const nome = document.getElementById("nome").value;
     const telefone = document.getElementById("telefone").value;
     const endereco = document.getElementById("endereco").value;
