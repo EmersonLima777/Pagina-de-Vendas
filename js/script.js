@@ -41,14 +41,14 @@ function addItem() {
 function calcular() {
     // PREÇOS
     let produtos = {
-        "trad": 29.90,
-        "mini": 29.90,
+        "trad": 31.90,
+        "mini": 31.90,
         "rech_cost": 39.90,
         "rech_fran": 39.90,
         "rech_goi": 39.90,
         "rech_req": 39.90,
-        "provol": 31.90,
-        "3queijo": 34.90
+        "provol": 32.90,
+        "3queijo": 35.90
     };
     
     let itens = document.querySelectorAll(".itemRow");
@@ -70,10 +70,17 @@ function calcular() {
     });
 
     // PROMOÇÕES
-    while (trad > 0 && recheados > 0) { total -= 9.90; trad--; recheados--; }
-    while (trad > 0 && provol > 0) { total -= 9.90; trad--; provol--; }
+    //1 TRAD + 1 RECHE = 59,9
+    while (trad > 0 && recheados > 0) { total -= 11.90; trad--; recheados--; }
+
+    //1 TRAD + 1 PROV = 53,9
+    while (trad > 0 && provol > 0) { total -= 10.90; trad--; provol--; }
+
+    //COMBO 4 RECHEADOS = 139,9
     while (recheados >= 4) { total -= (39.90 * 4 - 139.90); recheados -= 4; }
-    while (provol > 0 && recheados > 0) { total -= 9.90; provol--; recheados--; }
+
+    //1 PROV + 1 RECHE = 61,9
+    while (provol > 0 && recheados > 0) { total -= 10.90; provol--; recheados--; }
 
     document.getElementById("total").innerText = "R$ " + total.toFixed(2);
 }
