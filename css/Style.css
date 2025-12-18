@@ -1,4 +1,12 @@
     /* Style Pág de Vendas */
+
+    .header-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
     body {
       background: #eaeaea;
       font-family: Arial;
@@ -9,16 +17,10 @@
       background: #fff;
       padding: 0;
       border-radius: 12px;
-      max-width: 95%;
+      max-width: 90%;
       margin: auto;
       overflow: hidden;
       box-shadow: 0 0 10px #aaa;
-    }
-
-    .header-img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
     }
 
     .content {
@@ -35,19 +37,22 @@
     input,
     select {
       width: 100%;
-      padding: 14px;
-      font-size: 18px;
-      margin-top: 6px;
+      padding: 12px;
+      margin: 8px 0;
       border-radius: 8px;
       border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 16px;
     }
 
     button {
       width: 100%;
-      padding: 16px;
-      font-size: 18px;
-      border-radius: 10px;
-      margin-top: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .total {
@@ -165,6 +170,7 @@
     }
 
     @media(max-width: 480px) {
+
       body {
         padding: 10px;
       }
@@ -195,9 +201,6 @@
       .itemRow {
         flex-direction: column;
       }
-    }
-
-    @media(max-width: 480px) {
 
       body {
         font-size: 17px;
@@ -227,4 +230,51 @@
       #total {
         font-size: 24px;
       }
+
+      .header-img {
+        width: 100%;
+        height: 200px;
+        border-radius: 8px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .box {
+        background: #fff;
+        padding: 0;
+        border-radius: 12px;
+        max-width: 100%;
+        margin: auto;
+        overflow: hidden;
+        box-shadow: 0 0 10px #aaa;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 14px;
+        font-size: 18px;
+        margin-top: 6px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        width: 100%;
+        padding: 16px;
+        font-size: 18px;
+        border-radius: 10px;
+        margin-top: 14px;
+      }
+
+      .promocoes ul {
+        padding-left: 15px;
+        margin: 8px 0;
+      }
+
+      .promocoes li {
+        margin-bottom: 6px;
+        font-size: 15px;
+      }
+
     }
