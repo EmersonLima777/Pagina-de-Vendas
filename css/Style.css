@@ -59,7 +59,12 @@
     .removeBtn {
       background: #d9534f;
       color: #fff;
-      margin-left: 6px;
+      margin-bottom: 10px;
+      width: auto;
+    }
+
+    .qtde {
+      width: 30%;
     }
 
     .itemRow {
