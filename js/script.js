@@ -28,33 +28,6 @@ window.onload = function () {
         });
     };
 
-    // ===============================
-    // ADD ITEM
-    // ===============================
-    function addItem() {
-        const div = document.createElement("div");
-        div.className = "itemRow";
-
-        div.innerHTML = `
-    <select class="prod">
-      <option value="trad">Tradicional - 31,90</option>
-      <option value="mini">Mini - 31,90</option>
-      <option value="rech_cost">Recheado Costela - 39,90</option>
-      <option value="rech_fran">Recheado Frango - 39,90</option>
-      <option value="rech_goi">Recheado Goiabada - 39,90</option>
-      <option value="rech_req">Recheado Requeijão - 39,90</option>
-      <option value="provol">Provolone - 32,90</option>
-      <option value="3queijo">3 Queijos - 35,90</option>
-    </select>
-
-    <input class="qtde" type="number" min="1" value="1">
-
-    <button class="removeBtn" title="Remover item" onclick="this.parentElement.remove(); calcular();">🗑️</button>
-  `;
-
-        document.getElementById("listaItens").appendChild(div);
-        calcular();
-    }
 
     // ===============================
     // CALCULAR TOTAL + PROMOÇÕES
@@ -135,64 +108,6 @@ window.onload = function () {
         calculando = false;
     }
 
-    // ===============================
-    // ENVIAR PEDIDO
-    // ===============================
-    async function enviarPedido() {
-        if (calculando) return alert("⏳ Aguarde o cálculo.");
-
-        const nome = document.getElementById("nome").value.trim();
-        const telefone = document.getElementById("telefone").value.trim();
-        const endereco = document.getElementById("endereco").value.trim();
-        const itensDOM = document.querySelectorAll(".itemRow");
-
-        if (!nome || !telefone || !endereco)
-            return alert("⚠️ Preencha todos os campos.");
-
-        if (telefone.length < 14)
-            return alert("⚠️ Telefone inválido.");
-
-        if (itensDOM.length === 0)
-            return alert("⚠️ Adicione itens ao pedido.");
-
-        document.getElementById("loader").style.display = "block";
-
-        let itens = [];
-        let textoItens = "";
-
-        itensDOM.forEach(r => {
-            const prod = r.querySelector(".prod").value;
-            const qtde = r.querySelector(".qtde").value;
-            itens.push({ produto: prod, qtde });
-            textoItens += `• ${prod} — ${qtde} un\n`;
-        });
-
-        const total = document.getElementById("total").innerText;
-
-        await fetch("https://script.google.com/macros/s/AKfycbzKME9QBU6zCLcQWhwUCBs5s7oaa6MqAbFHPePYAJPgQ9_iVLmhW4Tj0GsPqpWdMhCp/exec", {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ nome, telefone, endereco, itens, total })
-        });
-
-        const msg = encodeURIComponent(
-            `📦 *Novo Pedido*
-👤 ${nome}
-📱 ${telefone}
-🏠 ${endereco}
-
-🛒 Itens:
-${textoItens}
-
-💰 Total: ${total}`
-        );
-
-        window.open(`https://wa.me/5531987616316?text=${msg}`, "_blank");
-
-        document.getElementById("loader").style.display = "none";
-        mostrarTelaFinal();
-    }
-
     // MÁSCARA DE TELEFONE
     document.getElementById("telefone").addEventListener("input", function () {
         let v = this.value.replace(/\D/g, "");
@@ -222,7 +137,7 @@ function addItem() {
 
     <input class="qtde" type="number" min="1" value="1">
 
-    <button class="removeBtn" onclick="this.parentElement.remove(); calcular();">X</button>
+    <button class="removeBtn" title="Remover item" onclick="this.parentElement.remove(); calcular();">🗑️</button>
   `;
 
     document.getElementById("listaItens").appendChild(div);
