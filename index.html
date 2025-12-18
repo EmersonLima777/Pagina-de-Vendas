@@ -3,36 +3,52 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Pedido de Pão de Queijo</title>
-  <link type="text/css" rel="stylesheet" href="css/Style.css" />
-  <script type="text/javascript" src="js/script.js" charset="utf-8"></script>
 
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pedidos de Pão de Queijo 🧀">
+  <meta property="og:description" content="Faça seu pedido rápido e fácil pelo formulário.">
+  <meta property="og:image" content="https://pedidopaodequeijo.netlify.app/img/paoDeQueijo.jpeg">
+  <meta property="og:url" content="https://pedidopaodequeijo.netlify.app/">
+  <meta property="og:type" content="website">
+
+  <!-- Mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Pedido de Pão de Queijo</title>
+
+  <link rel="stylesheet" href="css/Style.css">
+  <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
   <div class="box">
 
-    <img src="img/paoDeQueijo.jpeg" class="header-img">
+    <img src="img/paoDeQueijo.jpeg" class="header-img" alt="Pães de Queijo">
 
     <div class="content">
 
-      <h2 style="text-align:center;">Bem-vindo!</h2>
+      <h2>Bem-vindo!</h2>
 
-      <input id="nome" placeholder="Nome Completo">
+      <!-- Dados do cliente -->
+      <label for="nome">Nome completo</label>
+      <input id="nome" type="text" placeholder="Ex: João da Silva">
 
-      <input id="telefone" placeholder="Telefone" maxlength="15">
+      <label for="telefone">Telefone</label>
+      <input id="telefone" type="tel" placeholder="(00) 00000-0000" maxlength="15">
 
-      <input id="endereco" placeholder="Endereço de entrega">
+      <label for="endereco">Endereço de entrega</label>
+      <input id="endereco" type="text" placeholder="Rua, número, bairro">
 
+      <!-- Promoções -->
       <div class="promocoes">
         <h3>🔥 Promoções Especiais</h3>
 
         <ul>
-          <li>🥖 <b>1 Tradicional + 1 Recheado</b> por <b>R$ 59,90</b></li>
-          <li>🥖 <b>1 Tradicional + 1 Provolone</b> por <b>R$ 53,90</b></li>
-          <li>🧀 <b>4 Recheados</b> por <b>R$ 139,90</b></li>
-          <li>🧀 <b>1 Provolone + 1 Recheado</b> por <b>R$ 61,90</b></li>
+          <li>🧀🥖 <b>1 Tradicional + 1 Recheado</b> por <b>R$ 59,90</b></li>
+          <li>🧀🥖 <b>1 Tradicional + 1 Provolone</b> por <b>R$ 53,90</b></li>
+          <li>🧀🍪 <b>4 Recheados</b> por <b>R$ 139,90</b></li>
+          <li>🧀🍪 <b>1 Provolone + 1 Recheado</b> por <b>R$ 61,90</b></li>
         </ul>
 
         <p class="promoObs">
@@ -41,33 +57,45 @@
       </div>
 
       <div id="promoAtiva" class="promoAtiva" style="display:none;">
-        🎉 Uma promoção foi aplicada ao seu pedido!
+        🎉 Promoção aplicada ao seu pedido!
       </div>
 
+      <!-- Pedido -->
       <h3>Pedido</h3>
       <div id="listaItens"></div>
 
       <button class="addBtn" onclick="addItem()">Adicionar Item +</button>
 
+      <!-- Total -->
       <h3>Total</h3>
-      <p id="total" style="font-size:20px;font-weight:bold;">R$ 0,00</p>
+      <p id="total" class="total">R$ 0,00</p>
       <p id="economia" class="economia" style="display:none;"></p>
 
+      <!-- Pagamento -->
       <div id="pagamento">
         <h3>Pagamento</h3>
 
-        <p><b>PIX (chave aleatória):</b><br> f09a9dfb-89c1-4f29-adbb-61bfdc94a0c3</p>
+        <p>
+          <b>PIX (chave aleatória):</b><br>
+          f09a9dfb-89c1-4f29-adbb-61bfdc94a0c3
+        </p>
 
-        <img src="img/QrCodePix.png" width="200">
+        <img src="img/QrCodePix.png" alt="QR Code PIX" class="pix-img">
       </div>
-<div id="loader" style="display:none;text-align:center;margin-top:10px;">
-  ⏳ Enviando pedido...
-</div>
-      <button style="background:#28a745;color:white;" onclick="enviarPedido()">Enviar Pedido</button>
 
-      <p id="msg" style="text-align:center;margin-top:10px;font-weight:bold;"></p>
+      <!-- Loader -->
+      <div id="loader" class="loader" style="display:none;">
+        ⏳ Enviando pedido...
+      </div>
 
+      <button class="btnEnviar" onclick="enviarPedido()">
+        Enviar Pedido
+      </button>
+
+      <p id="msg" class="msg"></p>
+
+    </div>
+  </div>
 
 </body>
-
 </html>
