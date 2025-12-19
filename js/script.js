@@ -2,19 +2,20 @@
 // SCRIPT PÁGINA DE VENDAS
 // ===============================
 
-window.onload = function () {
-    let calculando = false;
+let calculando = false;
 
-    const nomesProdutos = {
-        trad: "Tradicional",
-        mini: "Mini",
-        rech_cost: "Recheado de Costela",
-        rech_fran: "Recheado de Frango",
-        rech_goi: "Recheado de Goiabada",
-        rech_req: "Recheado de Requeijão",
-        provol: "Biscoito de Provolone",
-        "3queijo": "Biscoito 3 Queijos"
-    };
+const nomesProdutos = {
+    trad: "Tradicional",
+    mini: "Mini",
+    rech_cost: "Recheado de Costela",
+    rech_fran: "Recheado de Frango",
+    rech_goi: "Recheado de Goiabada",
+    rech_req: "Recheado de Requeijão",
+    provol: "Biscoito de Provolone",
+    "3queijo": "Biscoito 3 Queijos"
+};
+
+window.onload = function () {
 
     // MÁSCARA DE TELEFONE
     document.getElementById("telefone").addEventListener("input", function () {
@@ -24,13 +25,13 @@ window.onload = function () {
         if (v.length >= 10) v = v.slice(0, 10) + "-" + v.slice(10);
         this.value = v;
     });
+}
+// ADD ITEM
+function addItem() {
+    let div = document.createElement("div");
+    div.className = "itemRow";
 
-    // ADD ITEM
-    function addItem() {
-        let div = document.createElement("div");
-        div.className = "itemRow";
-
-        div.innerHTML = `
+    div.innerHTML = `
             <select class="prod">
             <option value="">Clique para selecionar seus produtos...</option>
             <option value="trad">Tradicional - 29,90</option>
@@ -48,106 +49,106 @@ window.onload = function () {
             <button class="removeBtn" title="Remover item" onclick="this.parentElement.remove(); calcular();">🗑️</button>
         `;
 
-        document.getElementById("listaItens").appendChild(div);
-        calcular();
+    document.getElementById("listaItens").appendChild(div);
+    calcular();
+}
+
+// CALCULAR TOTAL + PROMOÇÕES
+function calcular() {
+    // PREÇOS
+    calculando = true;
+
+    let promoAplicada = false;
+    let produtos = {
+        "trad": 31.90,
+        "mini": 31.90,
+        "rech_cost": 39.90,
+        "rech_fran": 39.90,
+        "rech_goi": 39.90,
+        "rech_req": 39.90,
+        "provol": 32.90,
+        "3queijo": 35.90
+    };
+
+    let itens = document.querySelectorAll(".itemRow");
+    let total = 0;
+
+    let trad = 0;
+    let provol = 0;
+    let recheados = 0;
+
+    itens.forEach(r => {
+        const p = r.querySelector(".prod").value;
+        const q = Number(r.querySelector(".qtde").value);
+
+        if (p === "trad" || p === "mini") trad += q;
+        if (p === "provol") provol += q;
+        if (p.startsWith("rech_")) recheados += q;
+
+        total += produtos[p] * q;
+    });
+
+    // PROMOÇÕES
+    // 1 TRAD + 1 RECHE = 59,9
+    while (trad > 0 && recheados > 0) {
+        total -= 11.90;
+        trad--;
+        recheados--;
+        promoAplicada = true;
     }
 
-    // CALCULAR TOTAL + PROMOÇÕES
-    function calcular() {
-        // PREÇOS
-        calculando = true;
-
-        let promoAplicada = false;
-        let produtos = {
-            "trad": 31.90,
-            "mini": 31.90,
-            "rech_cost": 39.90,
-            "rech_fran": 39.90,
-            "rech_goi": 39.90,
-            "rech_req": 39.90,
-            "provol": 32.90,
-            "3queijo": 35.90
-        };
-
-        let itens = document.querySelectorAll(".itemRow");
-        let total = 0;
-
-        let trad = 0;
-        let provol = 0;
-        let recheados = 0;
-
-        itens.forEach(r => {
-            const p = r.querySelector(".prod").value;
-            const q = Number(r.querySelector(".qtde").value);
-
-            if (p === "trad" || p === "mini") trad += q;
-            if (p === "provol") provol += q;
-            if (p.startsWith("rech_")) recheados += q;
-
-            total += produtos[p] * q;
-        });
-
-        // PROMOÇÕES
-        // 1 TRAD + 1 RECHE = 59,9
-        while (trad > 0 && recheados > 0) {
-            total -= 11.90;
-            trad--;
-            recheados--;
-            promoAplicada = true;
-        }
-
-        // 1 TRAD + 1 PROV = 53,9
-        while (trad > 0 && provol > 0) {
-            total -= 10.90;
-            trad--;
-            provol--;
-            promoAplicada = true;
-        }
-
-        // 4 RECHEADOS = 139,9
-        while (recheados >= 4) {
-            total -= (39.90 * 4 - 139.90);
-            recheados -= 4;
-            promoAplicada = true;
-        }
-
-        // 1 PROV + 1 RECHE = 61,9
-        while (provol > 0 && recheados > 0) {
-            total -= 10.90;
-            provol--;
-            recheados--;
-            promoAplicada = true;
-        }
-        document.getElementById("promoAtiva").style.display = promoAplicada ? "block" : "none";
-        document.getElementById("total").innerText = "R$ " + total.toFixed(2);
-
-        const econ = document.getElementById("economia");
-
-        if (economia > 0) {
-            econ.style.display = "inline-block";
-            econ.innerText = `Você economizou R$ ${economia.toFixed(2)}`;
-        } else {
-            econ.style.display = "none";
-        }
-        calculando = false;
+    // 1 TRAD + 1 PROV = 53,9
+    while (trad > 0 && provol > 0) {
+        total -= 10.90;
+        trad--;
+        provol--;
+        promoAplicada = true;
     }
 
-    function mostrarTelaFinal() {
-        // Esconde o formulário inteiro
-        document.querySelector(".box").style.display = "none";
+    // 4 RECHEADOS = 139,9
+    while (recheados >= 4) {
+        total -= (39.90 * 4 - 139.90);
+        recheados -= 4;
+        promoAplicada = true;
+    }
 
-        // Cria a tela final
-        const final = document.createElement("div");
-        final.id = "telaFinal";
-        final.style.maxWidth = "500px";
-        final.style.margin = "40px auto";
-        final.style.background = "#fff";
-        final.style.padding = "25px";
-        final.style.borderRadius = "12px";
-        final.style.boxShadow = "0 0 15px rgba(0,0,0,0.1)";
-        final.style.textAlign = "center";
+    // 1 PROV + 1 RECHE = 61,9
+    while (provol > 0 && recheados > 0) {
+        total -= 10.90;
+        provol--;
+        recheados--;
+        promoAplicada = true;
+    }
+    document.getElementById("promoAtiva").style.display = promoAplicada ? "block" : "none";
+    document.getElementById("total").innerText = "R$ " + total.toFixed(2);
 
-        final.innerHTML = `
+    const econ = document.getElementById("economia");
+
+    if (economia > 0) {
+        econ.style.display = "inline-block";
+        econ.innerText = `Você economizou R$ ${economia.toFixed(2)}`;
+    } else {
+        econ.style.display = "none";
+    }
+    calculando = false;
+}
+
+function mostrarTelaFinal() {
+    // Esconde o formulário inteiro
+    document.querySelector(".box").style.display = "none";
+
+    // Cria a tela final
+    const final = document.createElement("div");
+    final.id = "telaFinal";
+    final.style.maxWidth = "500px";
+    final.style.margin = "40px auto";
+    final.style.background = "#fff";
+    final.style.padding = "25px";
+    final.style.borderRadius = "12px";
+    final.style.boxShadow = "0 0 15px rgba(0,0,0,0.1)";
+    final.style.textAlign = "center";
+
+    final.innerHTML = `
             <h2>🙏 Obrigado pelo seu pedido!</h2>
             <p>Com carinho,<br><b>Emerson e Paola</b></p>
             <hr>
@@ -162,81 +163,81 @@ window.onload = function () {
             </button>
         `;
 
-        document.body.appendChild(final);
+    document.body.appendChild(final);
 
-        // Botão novo pedido
-        document.getElementById("novoPedidoBtn").onclick = () => {
-            final.remove();
-            resetFormulario();
-            document.querySelector(".box").style.display = "block";
-        };
-    }
+    // Botão novo pedido
+    document.getElementById("novoPedidoBtn").onclick = () => {
+        final.remove();
+        resetFormulario();
+        document.querySelector(".box").style.display = "block";
+    };
+}
 
-    function resetFormulario() {
-        document.getElementById("nome").value = "";
-        document.getElementById("telefone").value = "";
-        document.getElementById("endereco").value = "";
-        document.getElementById("listaItens").innerHTML = "";
-        document.getElementById("total").innerText = "R$ 0,00";
-    }
+function resetFormulario() {
+    document.getElementById("nome").value = "";
+    document.getElementById("telefone").value = "";
+    document.getElementById("endereco").value = "";
+    document.getElementById("listaItens").innerHTML = "";
+    document.getElementById("total").innerText = "R$ 0,00";
+}
 
-    // ENVIAR PEDIDO
-    async function enviarPedido() {
-        document.getElementById("overlayLoader").style.display = "flex"
+// ENVIAR PEDIDO
+async function enviarPedido() {
+    document.getElementById("overlayLoader").style.display = "flex"
 
-        // 🔥 força o browser a renderizar o loader
-        setTimeout(async () => {
+    // 🔥 força o browser a renderizar o loader
+    setTimeout(async () => {
 
-            const nome = document.getElementById("nome").value.trim();
-            const telefone = document.getElementById("telefone").value.trim();
-            const endereco = document.getElementById("endereco").value.trim();
+        const nome = document.getElementById("nome").value.trim();
+        const telefone = document.getElementById("telefone").value.trim();
+        const endereco = document.getElementById("endereco").value.trim();
 
-            if (calculando) {
-                alert("⏳ Aguarde o cálculo do pedido.");
-                document.getElementById("overlayLoader").style.display = "none";
-                return;
-            }
-            if (document.querySelectorAll(".itemRow").length === 0) {
-                alert("⚠️ Adicione pelo menos um item ao pedido.");
-                document.getElementById("overlayLoader").style.display = "none";
-                return;
-            }
-            if (!nome || !telefone || !endereco) {
-                alert("⚠️ Preencha todos os campos obrigatórios.");
-                document.getElementById("overlayLoader").style.display = "none";
-                return;
-            }
-            if (telefone.length < 14) {
-                alert("⚠️ Informe um telefone válido com DDD.");
-                document.getElementById("overlayLoader").style.display = "none";
-                return;
-            }
+        if (calculando) {
+            alert("⏳ Aguarde o cálculo do pedido.");
+            document.getElementById("overlayLoader").style.display = "none";
+            return;
+        }
+        if (document.querySelectorAll(".itemRow").length === 0) {
+            alert("⚠️ Adicione pelo menos um item ao pedido.");
+            document.getElementById("overlayLoader").style.display = "none";
+            return;
+        }
+        if (!nome || !telefone || !endereco) {
+            alert("⚠️ Preencha todos os campos obrigatórios.");
+            document.getElementById("overlayLoader").style.display = "none";
+            return;
+        }
+        if (telefone.length < 14) {
+            alert("⚠️ Informe um telefone válido com DDD.");
+            document.getElementById("overlayLoader").style.display = "none";
+            return;
+        }
 
-            let itens = [];
-            let listaTexto = "";
+        let itens = [];
+        let listaTexto = "";
 
-            document.querySelectorAll(".itemRow").forEach(r => {
-                let prod = r.querySelector(".prod").value;
-                let qtde = r.querySelector(".qtde").value;
+        document.querySelectorAll(".itemRow").forEach(r => {
+            let prod = r.querySelector(".prod").value;
+            let qtde = r.querySelector(".qtde").value;
 
-                itens.push({ produto: prod, qtde });
+            itens.push({ produto: prod, qtde });
 
-                const nomeProduto = nomesProdutos[prod] || prod;
-                listaTexto += `• ${nomeProduto} — ${qtde} un.\n`;
-            });
+            const nomeProduto = nomesProdutos[prod] || prod;
+            listaTexto += `• ${nomeProduto} — ${qtde} un.\n`;
+        });
 
-            let total = document.getElementById("total").innerText;
+        let total = document.getElementById("total").innerText;
 
-            // ENVIO PARA APPS SCRIPT
-            fetch("https://script.google.com/macros/s/AKfycbzKME9QBU6zCLcQWhwUCBs5s7oaa6MqAbFHPePYAJPgQ9_iVLmhW4Tj0GsPqpWdMhCp/exec", {
-                method: "POST",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({ nome, telefone, endereco, itens, total })
-            });
+        // ENVIO PARA APPS SCRIPT
+        fetch("https://script.google.com/macros/s/AKfycbzKME9QBU6zCLcQWhwUCBs5s7oaa6MqAbFHPePYAJPgQ9_iVLmhW4Tj0GsPqpWdMhCp/exec", {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ nome, telefone, endereco, itens, total })
+        });
 
-            // WHATSAPP ORGANIZADO
-            const msg = encodeURIComponent(
-                `📦 *Segue Meu Pedido!*
+        // WHATSAPP ORGANIZADO
+        const msg = encodeURIComponent(
+            `📦 *Segue Meu Pedido!*
 
             👤 *Nome:* ${nome}
             📱 *Telefone:* ${telefone}
@@ -248,12 +249,11 @@ window.onload = function () {
             💰 *Total:* ${total}
 
             Obrigado!`
-            );
+        );
 
-            window.open(`https://wa.me/5531987616316?text=${msg}`, "_blank");
-            document.getElementById("overlayLoader").style.display = "none";
-            mostrarTelaFinal();
+        window.open(`https://wa.me/5531987616316?text=${msg}`, "_blank");
+        document.getElementById("overlayLoader").style.display = "none";
+        mostrarTelaFinal();
 
-        }, 150);
-    }
+    }, 150);
 }
