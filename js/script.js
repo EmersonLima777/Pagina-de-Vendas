@@ -32,16 +32,19 @@ function addItem() {
     div.className = "itemRow";
 
     div.innerHTML = `
-            <select class="prod">
-            <option value="">Selecione seus produtos...</option>
-            <option value="trad">Tradicional - 29,90</option>
-            <option value="mini">Mini - 29,90</option>
-            <option value="rech_cost">Recheado Costela - 39,90</option>
-            <option value="rech_fran">Recheado Frango - 39,90</option>
-            <option value="rech_goi">Recheado Goiabada - 39,90</option>
-            <option value="rech_req">Recheado Requeijão - 39,90</option>
-            <option value="provol">Provolone - 31,90</option>
-            <option value="3queijo">3 Queijos - 34,90</option>
+            <select class="prod" onchange="calcular()">
+                <option value="">Selecione seus produtos...</option>
+
+                <option value="trad">Tradicional — R$ 31,90</option>
+                <option value="mini">Mini — R$ 31,90</option>
+
+                <option value="rech_cost">Recheado de Costela — R$ 39,90</option>
+                <option value="rech_fran">Recheado de Frango — R$ 39,90</option>
+                <option value="rech_goi">Recheado de Goiabada — R$ 39,90</option>
+                <option value="rech_req">Recheado de Requeijão — R$ 39,90</option>
+
+                <option value="provol">Biscoito de Provolone — R$ 32,90</option>
+                <option value="3queijo">Biscoito 3 Queijos — R$ 35,90</option>
             </select>
 
             <input class="qtde" type="number" min="1" value="1">
@@ -55,6 +58,18 @@ function addItem() {
 
 // CALCULAR TOTAL + PROMOÇÕES
 function calcular() {
+
+    const PRODUTOS = {
+        trad: { nome: "Tradicional", preco: 31.90 },
+        mini: { nome: "Mini", preco: 31.90 },
+        rech_cost: { nome: "Recheado de Costela", preco: 39.90 },
+        rech_fran: { nome: "Recheado de Frango", preco: 39.90 },
+        rech_goi: { nome: "Recheado de Goiabada", preco: 39.90 },
+        rech_req: { nome: "Recheado de Requeijão", preco: 39.90 },
+        provol: { nome: "Biscoito de Provolone", preco: 32.90 },
+        "3queijo": { nome: "Biscoito 3 Queijos", preco: 35.90 }
+    };
+
     calculando = true;
 
     let total = 0;
@@ -70,7 +85,7 @@ function calcular() {
         const q = Number(r.querySelector(".qtde").value || 0);
         if (!p) return;
 
-        total += precos[p] * q;
+        total += PRODUTOS[p].preco * q;
 
         if (p === "trad" || p === "mini") trad += q;
         if (p === "provol") provol += q;
