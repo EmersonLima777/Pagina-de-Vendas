@@ -125,6 +125,7 @@ function addItem() {
 
     div.innerHTML = `
     <select class="prod">
+      <option value="">Clique para selecionar seus produtos...</option>
       <option value="trad">Tradicional - 29,90</option>
       <option value="mini">Mini - 29,90</option>
       <option value="rech_cost">Recheado Costela - 39,90</option>
@@ -277,25 +278,30 @@ setInterval(calcular, 400);
 
 // ENVIAR PEDIDO
 async function enviarPedido() {
-    document.getElementById("loader").style.display = "block";
+    document.getElementById("overlayLoader").style.display = "flex";
+
     const nome = document.getElementById("nome").value.trim();
     const telefone = document.getElementById("telefone").value.trim();
     const endereco = document.getElementById("endereco").value.trim();
 
     if (calculando) {
         alert("⏳ Aguarde o cálculo do pedido.");
+        document.getElementById("overlayLoader").style.display = "none";
         return;
     }
     if (document.querySelectorAll(".itemRow").length === 0) {
         alert("⚠️ Adicione pelo menos um item ao pedido.");
+        document.getElementById("overlayLoader").style.display = "none";
         return;
     }
     if (!nome || !telefone || !endereco) {
         alert("⚠️ Preencha todos os campos obrigatórios.");
+        document.getElementById("overlayLoader").style.display = "none";
         return;
     }
     if (telefone.length < 14) {
         alert("⚠️ Informe um telefone válido com DDD.");
+        document.getElementById("overlayLoader").style.display = "none";
         return;
     }
 
@@ -324,20 +330,21 @@ async function enviarPedido() {
 
     // WHATSAPP ORGANIZADO
     const msg = encodeURIComponent(
-        `📦 *Novo Pedido!*
+        `📦 *Segue Meu Pedido!*
 
-👤 *Nome:* ${nome}
-📱 *Telefone:* ${telefone}
-🏠 *Endereço:* ${endereco}
+            👤 *Nome:* ${nome}
+            📱 *Telefone:* ${telefone}
+            🏠 *Endereço:* ${endereco}
 
-🛒 *Itens:*
-${listaTexto}
+            🛒 *Itens:*
+            ${listaTexto}
 
-💰 *Total:* ${total}
+            💰 *Total:* ${total}
 
-Obrigado!`
+            Obrigado!`
     );
+
     window.open(`https://wa.me/5531987616316?text=${msg}`, "_blank");
-    document.getElementById("loader").style.display = "none";
+    document.getElementById("overlayLoader").style.display = "none";
     mostrarTelaFinal();
 }

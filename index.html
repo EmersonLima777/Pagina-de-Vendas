@@ -20,6 +20,13 @@
   <script src="js/script.js" defer></script>
 </head>
 
+<div id="overlayLoader">
+  <div class="loaderBox">
+    <div class="spinner"></div>
+    <p>⏳ Enviando pedido...</p>
+  </div>
+</div>
+
 <body>
 
   <div class="box">
@@ -81,12 +88,7 @@
         </p>
 
         <img src="img/QrCodePix.png" alt="QR Code PIX" class="pix-img">
-      </div>
-
-      <!-- Loader -->
-      <div id="loader" class="loader" style="display:none;">
-        ⏳ Enviando pedido...
-      </div>
+      </div>      
 
       <button class="btnEnviar" onclick="enviarPedido()">
         Enviar Pedido
@@ -98,4 +100,5 @@
   </div>
 
 </body>
+
 </html>
