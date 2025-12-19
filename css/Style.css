@@ -335,3 +335,34 @@
     transform: rotate(360deg);
   }
 }
+
+.listaPromocoes {
+  background: #f1f8ff;
+  border: 1px solid #cfe2ff;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.listaPromocoes h4 {
+  margin: 0 0 8px 0;
+  text-align: center;
+  color: #084298;
+}
+
+.listaPromocoes .promoLinha {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.listaPromocoes .promoLinha span {
+  color: #084298;
+}
+
+.listaPromocoes .promoValor {
+  font-weight: bold;
+  color: #198754;
+}

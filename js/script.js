@@ -33,7 +33,7 @@ function addItem() {
 
     div.innerHTML = `
             <select class="prod">
-            <option value="">Clique para selecionar seus produtos...</option>
+            <option value="">Selecione seus produtos...</option>
             <option value="trad">Tradicional - 29,90</option>
             <option value="mini">Mini - 29,90</option>
             <option value="rech_cost">Recheado Costela - 39,90</option>
@@ -55,81 +55,96 @@ function addItem() {
 
 // CALCULAR TOTAL + PROMOÇÕES
 function calcular() {
-    // PREÇOS
     calculando = true;
 
-    let promoAplicada = false;
-    let produtos = {
-        "trad": 31.90,
-        "mini": 31.90,
-        "rech_cost": 39.90,
-        "rech_fran": 39.90,
-        "rech_goi": 39.90,
-        "rech_req": 39.90,
-        "provol": 32.90,
-        "3queijo": 35.90
-    };
-
-    let itens = document.querySelectorAll(".itemRow");
     let total = 0;
+    let economia = 0;
+    let promoAplicada = false;
 
-    let trad = 0;
-    let provol = 0;
-    let recheados = 0;
+    let detalhesPromos = [];
 
-    itens.forEach(r => {
+    let trad = 0, provol = 0, recheados = 0;
+
+    document.querySelectorAll(".itemRow").forEach(r => {
         const p = r.querySelector(".prod").value;
-        const q = Number(r.querySelector(".qtde").value);
+        const q = Number(r.querySelector(".qtde").value || 0);
+        if (!p) return;
+
+        total += precos[p] * q;
 
         if (p === "trad" || p === "mini") trad += q;
         if (p === "provol") provol += q;
         if (p.startsWith("rech_")) recheados += q;
-
-        total += produtos[p] * q;
     });
 
-    // PROMOÇÕES
-    // 1 TRAD + 1 RECHE = 59,9
+    // 1 TRAD + 1 RECHEADO
     while (trad > 0 && recheados > 0) {
-        total -= 11.90;
-        trad--;
-        recheados--;
-        promoAplicada = true;
+        economia += 11.90;
+        detalhesPromos.push({
+            nome: "1 Tradicional + 1 Recheado",
+            valor: 11.90
+        });
+        trad--; recheados--; promoAplicada = true;
     }
 
-    // 1 TRAD + 1 PROV = 53,9
+    // 1 TRAD + 1 PROVOLONE
     while (trad > 0 && provol > 0) {
-        total -= 10.90;
-        trad--;
-        provol--;
-        promoAplicada = true;
+        economia += 10.90;
+        detalhesPromos.push({
+            nome: "1 Tradicional + 1 Provolone",
+            valor: 10.90
+        });
+        trad--; provol--; promoAplicada = true;
     }
 
-    // 4 RECHEADOS = 139,9
+    // 4 RECHEADOS
     while (recheados >= 4) {
-        total -= (39.90 * 4 - 139.90);
+        const desc = (39.90 * 4 - 139.90);
+        economia += desc;
+        detalhesPromos.push({
+            nome: "4 Recheados",
+            valor: desc
+        });
         recheados -= 4;
         promoAplicada = true;
     }
 
-    // 1 PROV + 1 RECHE = 61,9
+    // 1 PROVOLONE + 1 RECHEADO
     while (provol > 0 && recheados > 0) {
-        total -= 10.90;
-        provol--;
-        recheados--;
-        promoAplicada = true;
+        economia += 10.90;
+        detalhesPromos.push({
+            nome: "1 Provolone + 1 Recheado",
+            valor: 10.90
+        });
+        provol--; recheados--; promoAplicada = true;
     }
+
+    total -= economia;
+
+    document.getElementById("total").innerText = `R$ ${total.toFixed(2)}`;
     document.getElementById("promoAtiva").style.display = promoAplicada ? "block" : "none";
-    document.getElementById("total").innerText = "R$ " + total.toFixed(2);
 
+    // ECONOMIA TOTAL
     const econ = document.getElementById("economia");
+    econ.style.display = economia > 0 ? "inline-block" : "none";
+    econ.innerText = `💚 Economizou R$ ${economia.toFixed(2)}`;
 
-    if (economia > 0) {
-        econ.style.display = "inline-block";
-        econ.innerText = `Você economizou R$ ${economia.toFixed(2)}`;
+    // LISTA DE PROMOÇÕES
+    const lista = document.getElementById("listaPromocoes");
+    if (detalhesPromos.length > 0) {
+        lista.style.display = "block";
+        lista.innerHTML = `<h4>Descontos aplicados</h4>` +
+            detalhesPromos.map(p => `
+        <div class="promoLinha">
+          <span>✔ ${p.nome}</span>
+          <span class="promoValor">- R$ ${p.valor.toFixed(2)}</span>
+        </div>
+      `).join("");
     } else {
-        econ.style.display = "none";
+        lista.style.display = "none";
+        lista.innerHTML = "";
     }
+
     calculando = false;
 }
 
