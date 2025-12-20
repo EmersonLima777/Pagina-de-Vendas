@@ -48,7 +48,7 @@ function addItem() {
             </select>
             <div class="linhaQtde">
                 <input type="number" class="qtde" min="1" inputmode="numeric" pattern="[0-9]*" onchange="calcular()" placeholder="Quantidade">
-                <button class="removeBtn" title="Remover item" onclick="this.parentElement.remove(); calcular();">🗑️</button>
+                <button class="removeBtn" title="Remover item" onclick="this.closest('.itemRow').remove(); calcular();">🗑️</button>
             </div>`;
 
     document.getElementById("listaItens").appendChild(div);
