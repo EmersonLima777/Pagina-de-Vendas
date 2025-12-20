@@ -268,7 +268,7 @@ async function enviarPedido() {
 
         // WHATSAPP ORGANIZADO
         const msg = encodeURIComponent(
-            `
+        `
         📦*Segue Meu Pedido!*
 
         👤*Nome:* ${nome}
