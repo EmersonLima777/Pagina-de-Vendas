@@ -301,7 +301,7 @@ async function enviarPedido() {
 
         // WHATSAPP ORGANIZADO
         const msg =
-            "%F0%9F%93%A6%20*Segue%20Meu%20Pedido!*%0A%0A%F0%9F%91%A4%20*Nome%3A*%20" + nome + "%0A%F0%9F%93%B1%20*Telefone%3A*%20" + telefone + "%0A%F0%9F%8F%A0%20*Endere%C3%A7o%3A*%20" + enderecoCompleto + "%0A%0A%F0%9F%9B%92%20*Itens%3A*%0A" + listaTexto + "%0A%0A%F0%9F%92%B0%20*Total%3A*%20" + total + "%0A%0AObrigado!";
+            "%F0%9F%93%A6%20Segue%20Meu%20Pedido!%0A%0A%F0%9F%91%A4%20Nome%3A%20"+nome+"%0A%F0%9F%93%B1%20Telefone%3A%20"+telefone+"%0A%F0%9F%8F%A0%20Endere%C3%A7o%3A%20"+enderecoCompleto+"%0A%0A%F0%9F%9B%92%20Itens%3A%0A"+itens+"%0A%0A%F0%9F%92%B0%20Total%3A%20"+total+"%0A%0AObrigado!";
 
         const url = `https://wa.me/5531998169728?text=${encodeURIComponent(msg)}`;
         window.open(url, "_blank");
