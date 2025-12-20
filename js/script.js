@@ -254,7 +254,7 @@ async function enviarPedido() {
             itens.push({ produto: prod, qtde });
 
             const nomeProduto = nomesProdutos[prod] || prod;
-            listaTexto += `• ${nomeProduto} — ${qtde} un.\n`;
+            listaTexto += `• ${nomeProduto} - ${qtde} un.\n`;
         });
 
         let total = document.getElementById("total").innerText;
@@ -268,26 +268,24 @@ async function enviarPedido() {
 
         // WHATSAPP ORGANIZADO
         const msg =
-        `
-        📦*Segue Meu Pedido!*
+`📦 *Segue Meu Pedido!*
 
-        👤*Nome:* ${nome}
-        📱*Telefone:* ${telefone}
-        🏠*Endereço:* ${endereco}
+👤 *Nome:* ${nome}
+📱 *Telefone:* ${telefone}
+🏠 *Endereço:* ${endereco}
 
-        🛒*Itens:*
-        ${listaTexto}
+🛒 *Itens:*
+${listaTexto}
 
-        💰*Total:* ${total}
+💰 *Total:* ${total}
 
-        Obrigado!
-        `;
+Obrigado!`;
 
         const url = `https://wa.me/5531998169728?text=${encodeURIComponent(msg)}`;
         window.open(url, "_blank");
-        
+
         document.getElementById("overlayLoader").style.display = "none";
         mostrarTelaFinal();
 
-    }, 150);
+    }, 200);
 }
