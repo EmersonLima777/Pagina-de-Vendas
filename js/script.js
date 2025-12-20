@@ -46,11 +46,10 @@ function addItem() {
                 <option value="provol">Biscoito de Provolone — R$ 32,90</option>
                 <option value="3queijo">Biscoito 3 Queijos — R$ 35,90</option>
             </select>
-
-            <input type="number" class="qtde" min="1" inputmode="numeric" pattern="[0-9]*" onchange="calcular()" placeholder="Quantidade">
-
-            <button class="removeBtn" title="Remover item" onclick="this.parentElement.remove(); calcular();">🗑️</button>
-        `;
+            <div class="linhaQtde">
+                <input type="number" class="qtde" min="1" inputmode="numeric" pattern="[0-9]*" onchange="calcular()" placeholder="Quantidade">
+                <button class="removeBtn" title="Remover item" onclick="this.parentElement.remove(); calcular();">🗑️</button>
+            </div>`;
 
     document.getElementById("listaItens").appendChild(div);
     calcular();
