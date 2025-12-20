@@ -35,13 +35,12 @@ function addItem() {
             <select class="prod" onchange="calcular()">
                 <option value="">Selecione seus produtos...</option>
 
-                <option value="trad">Tradicional - R$ 31,90</option>
-                <option value="mini">Mini - R$ 31,90</option>
-
-                <option value="rech_cost">Recheado de Costela - R$ 39,90</option>
-                <option value="rech_fran">Recheado de Frango - R$ 39,90</option>
-                <option value="rech_goi">Recheado de Goiabada - R$ 39,90</option>
-                <option value="rech_req">Recheado de Requeijão - R$ 39,90</option>
+                <option value="trad">Pão de Queijo Coquetel - R$ 31,90</option>
+                <option value="mini">Pão de Queijo Coquetel Mini - R$ 31,90</option>
+                <option value="rech_cost">Pão de Queijo Recheado de Costela - R$ 39,90</option>
+                <option value="rech_fran">Pão de Queijo Recheado de Frango - R$ 39,90</option>
+                <option value="rech_goi">Pão de Queijo Recheado de Goiabada - R$ 39,90</option>
+                <option value="rech_req">Pão de Queijo Recheado de Requeijão - R$ 39,90</option>
 
                 <option value="provol">Biscoito de Provolone - R$ 32,90</option>
                 <option value="3queijo">Biscoito 3 Queijos - R$ 35,90</option>
