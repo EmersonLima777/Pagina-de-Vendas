@@ -35,8 +35,8 @@ function addItem() {
             <select class="prod" onchange="calcular()">
                 <option value="">Selecione seus produtos...</option>
 
-                <option value="trad">Pão de Queijo Coquetel - R$ 31,90</option>
-                <option value="mini">Pão de Queijo Coquetel Mini - R$ 31,90</option>
+                <option value="trad">Pão de Queijo Tradicional - R$ 31,90</option>
+                <option value="mini">Pão de Queijo Mini - R$ 31,90</option>
                 <option value="rech_cost">Pão de Queijo Recheado de Costela - R$ 39,90</option>
                 <option value="rech_fran">Pão de Queijo Recheado de Frango - R$ 39,90</option>
                 <option value="rech_goi">Pão de Queijo Recheado de Goiabada - R$ 39,90</option>
@@ -46,7 +46,7 @@ function addItem() {
                 <option value="3queijo">Biscoito 3 Queijos - R$ 35,90</option>
             </select>
             <div class="linhaQtde">
-                <input type="number" class="qtde" min="1" inputmode="numeric" pattern="[0-9]*" onchange="calcular()" placeholder="Quantidade">
+                <input type="number" class="qtde" min="1" inputmode="numeric" pattern="[0-9]*" onchange="calcular()" value="1">
                 <button class="removeBtn" title="Remover item" onclick="this.closest('.itemRow').remove(); calcular();">🗑️</button>
             </div>`;
 
