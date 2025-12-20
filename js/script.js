@@ -267,7 +267,7 @@ async function enviarPedido() {
         });
 
         // WHATSAPP ORGANIZADO
-        const msg = encodeURIComponent(
+        const msg =
         `
         📦*Segue Meu Pedido!*
 
@@ -281,11 +281,11 @@ async function enviarPedido() {
         💰*Total:* ${total}
 
         Obrigado!
-        `
-        );
+        `;
 
         const url = `https://wa.me/5531998169728?text=${encodeURIComponent(msg)}`;
         window.open(url, "_blank");
+        
         document.getElementById("overlayLoader").style.display = "none";
         mostrarTelaFinal();
 
