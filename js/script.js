@@ -281,7 +281,7 @@ ${listaTexto}
 
 Obrigado!`;
 
-        const url = `https://wa.me/5531998169728?text=${encodeURIComponent(msg)}`;
+        const url = `https://wa.me/5531998169728?text=${msg}`;
         window.open(url, "_blank");
 
         document.getElementById("overlayLoader").style.display = "none";
