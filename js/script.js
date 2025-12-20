@@ -268,7 +268,8 @@ async function enviarPedido() {
 
         // WHATSAPP ORGANIZADO
         const msg = encodeURIComponent(
-        `📦*Segue Meu Pedido!*
+            `
+        📦*Segue Meu Pedido!*
 
         👤*Nome:* ${nome}
         📱*Telefone:* ${telefone}
@@ -279,10 +280,12 @@ async function enviarPedido() {
 
         💰*Total:* ${total}
 
-        Obrigado!`
+        Obrigado!
+        `
         );
 
-        window.open(`https://wa.me/5531987616316?text=${msg}`, "_blank");
+        const url = `https://wa.me/5531998169728?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank");
         document.getElementById("overlayLoader").style.display = "none";
         mostrarTelaFinal();
 
