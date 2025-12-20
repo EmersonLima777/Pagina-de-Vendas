@@ -60,6 +60,7 @@ function addItem() {
 function calcular() {
 
     const PRODUTOS = {
+        "": { nome: "", preco: 0 },
         trad: { nome: "Tradicional", preco: 31.90 },
         mini: { nome: "Mini", preco: 31.90 },
         rech_cost: { nome: "Recheado de Costela", preco: 39.90 },
