@@ -204,10 +204,6 @@
         padding: 16px;
       }
 
-      .qtde {
-        width: 100%;
-      }
-
       .itemRow {
         flex-direction: column;
       }
@@ -225,7 +221,7 @@
       }
 
       .qtde {
-        width: 100%;
+        width: 50%;
         font-size: 18px;
       }
 

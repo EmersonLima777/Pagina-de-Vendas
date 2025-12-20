@@ -47,7 +47,7 @@ function addItem() {
                 <option value="3queijo">Biscoito 3 Queijos — R$ 35,90</option>
             </select>
 
-            <input class="qtde" onchange="calcular()" type="number" min="1" value="1">
+            <input type="number" class="qtde" min="1" inputmode="numeric" pattern="[0-9]*" onchange="calcular()" placeholder="Quantidade">
 
             <button class="removeBtn" title="Remover item" onclick="this.parentElement.remove(); calcular();">🗑️</button>
         `;
