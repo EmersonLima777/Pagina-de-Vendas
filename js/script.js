@@ -35,16 +35,16 @@ function addItem() {
             <select class="prod" onchange="calcular()">
                 <option value="">Selecione seus produtos...</option>
 
-                <option value="trad">Tradicional — R$ 31,90</option>
-                <option value="mini">Mini — R$ 31,90</option>
+                <option value="trad">Tradicional - R$ 31,90</option>
+                <option value="mini">Mini - R$ 31,90</option>
 
-                <option value="rech_cost">Recheado de Costela — R$ 39,90</option>
-                <option value="rech_fran">Recheado de Frango — R$ 39,90</option>
-                <option value="rech_goi">Recheado de Goiabada — R$ 39,90</option>
-                <option value="rech_req">Recheado de Requeijão — R$ 39,90</option>
+                <option value="rech_cost">Recheado de Costela - R$ 39,90</option>
+                <option value="rech_fran">Recheado de Frango - R$ 39,90</option>
+                <option value="rech_goi">Recheado de Goiabada - R$ 39,90</option>
+                <option value="rech_req">Recheado de Requeijão - R$ 39,90</option>
 
-                <option value="provol">Biscoito de Provolone — R$ 32,90</option>
-                <option value="3queijo">Biscoito 3 Queijos — R$ 35,90</option>
+                <option value="provol">Biscoito de Provolone - R$ 32,90</option>
+                <option value="3queijo">Biscoito 3 Queijos - R$ 35,90</option>
             </select>
             <div class="linhaQtde">
                 <input type="number" class="qtde" min="1" inputmode="numeric" pattern="[0-9]*" onchange="calcular()" placeholder="Quantidade">
@@ -91,6 +91,30 @@ function calcular() {
         if (p === "provol") provol += q;
         if (p.startsWith("rech_")) recheados += q;
     });
+
+    // 1 TRAD + 1 PROVOLONE + 1 3 QUEIJOS
+    while (trad > 0 && provol > 0 && document.querySelectorAll(".prod[value='3queijo']").length > 0) {
+        economia += 18.80;
+        detalhesPromos.push({
+            nome: "1 Tradicional + 1 Provolone + 1 Biscoito 3 Queijos",
+            valor: 18.80
+        });
+
+        trad--;
+        provol--;
+        // reduz 1 unidade de 3 queijos
+        document.querySelectorAll(".itemRow").forEach(r => {
+            if (r.querySelector(".prod").value === "3queijo") {
+                let q = Number(r.querySelector(".qtde").value);
+                if (q > 0) {
+                    r.querySelector(".qtde").value = q - 1;
+                    return;
+                }
+            }
+        });
+
+        promoAplicada = true;
+    }
 
     // 1 TRAD + 1 RECHEADO
     while (trad > 0 && recheados > 0) {
@@ -206,7 +230,11 @@ function mostrarTelaFinal() {
 function resetFormulario() {
     document.getElementById("nome").value = "";
     document.getElementById("telefone").value = "";
-    document.getElementById("endereco").value = "";
+    document.getElementById("rua").value = "";
+    document.getElementById("numero").value = "";
+    document.getElementById("bairro").value = "";
+    document.getElementById("cidade").value = "";
+    document.getElementById("estado").value = "";
     document.getElementById("listaItens").innerHTML = "";
     document.getElementById("total").innerText = "R$ 0,00";
 }
@@ -220,7 +248,11 @@ async function enviarPedido() {
 
         const nome = document.getElementById("nome").value.trim();
         const telefone = document.getElementById("telefone").value.trim();
-        const endereco = document.getElementById("endereco").value.trim();
+        const rua = document.getElementById("rua").value.trim();
+        const numero = document.getElementById("numero").value.trim();
+        const bairro = document.getElementById("bairro").value.trim();
+        const cidade = document.getElementById("cidade").value.trim();
+        const estado = document.getElementById("estado").value.trim();
 
         if (calculando) {
             alert("⏳ Aguarde o cálculo do pedido.");
@@ -232,8 +264,8 @@ async function enviarPedido() {
             document.getElementById("overlayLoader").style.display = "none";
             return;
         }
-        if (!nome || !telefone || !endereco) {
-            alert("⚠️ Preencha todos os campos obrigatórios.");
+        if (!nome || !telefone || !rua || !numero || !bairro || !cidade || !estado) {
+            alert("⚠️ Preencha todos os campos: nome, telefone e endereço.");
             document.getElementById("overlayLoader").style.display = "none";
             return;
         }
@@ -245,6 +277,9 @@ async function enviarPedido() {
 
         let itens = [];
         let listaTexto = "";
+        let enderecoCompleto = `${rua}, ${numero} 
+        ${bairro} 
+        ${cidade} - ${estado}`;
 
         document.querySelectorAll(".itemRow").forEach(r => {
             let prod = r.querySelector(".prod").value;
@@ -262,14 +297,14 @@ async function enviarPedido() {
         fetch("https://script.google.com/macros/s/AKfycbzKME9QBU6zCLcQWhwUCBs5s7oaa6MqAbFHPePYAJPgQ9_iVLmhW4Tj0GsPqpWdMhCp/exec", {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ nome, telefone, endereco, itens, total })
+            body: JSON.stringify({ nome, telefone, rua, numero, bairro, cidade, estado, itens, total })
         });
 
         // WHATSAPP ORGANIZADO
         const msg =
-"%F0%9F%93%A6%20*Segue%20Meu%20Pedido!*%0A%0A%F0%9F%91%A4%20*Nome%3A*%20%24%7B"+nome+"%7D%0A%F0%9F%93%B1%20*Telefone%3A*%20%24%7B"+telefone+"%7D%0A%F0%9F%8F%A0%20*Endere%C3%A7o%3A*%20%24%7B"+endereco+"%7D%0A%0A%F0%9F%9B%92%20*Itens%3A*%0A%24%7B"+listaTexto+"%7D%0A%0A%F0%9F%92%B0%20*Total%3A*%20%24%7B"+total+"%7D%0A%0AObrigado!";
+            "%F0%9F%93%A6%20*Segue%20Meu%20Pedido!*%0A%0A%F0%9F%91%A4%20*Nome%3A*%20" + nome + "%0A%F0%9F%93%B1%20*Telefone%3A*%20" + telefone + "%0A%F0%9F%8F%A0%20*Endere%C3%A7o%3A*%20" + enderecoCompleto + "%0A%0A%F0%9F%9B%92%20*Itens%3A*%0A" + listaTexto + "%0A%0A%F0%9F%92%B0%20*Total%3A*%20" + total + "%0A%0AObrigado!";
 
-        const url = `https://wa.me/5531998169728?text=${msg}`;
+        const url = `https://wa.me/5531998169728?text=${encodeURIComponent(msg)}`;
         window.open(url, "_blank");
 
         document.getElementById("overlayLoader").style.display = "none";

@@ -7,7 +7,7 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Pedidos de Pão de Queijo 🧀">
   <meta property="og:description" content="Faça seu pedido rápido e fácil pelo formulário.">
-  <meta property="og:image" content="https://pedidopaodequeijo.netlify.app/img/paoDeQueijo.jpeg">
+  <meta property="og:image" content="https://pedidopaodequeijo.netlify.app/img/PQR_Goiabada.jpeg">
   <meta property="og:url" content="https://pedidopaodequeijo.netlify.app/">
   <meta property="og:type" content="website">
 
@@ -31,7 +31,7 @@
 
   <div class="box">
 
-    <img src="img/paoDeQueijo.jpeg" class="header-img" alt="Pães de Queijo">
+    <img src="img/PQR_Goiabada.jpeg" class="header-img" alt="Pães de Queijo">
 
     <div class="content">
 
@@ -44,33 +44,68 @@
       <label for="telefone">Telefone</label>
       <input id="telefone" type="tel" placeholder="(00) 00000-0000" maxlength="15">
 
-      <label for="endereco">Endereço de entrega</label>
-      <input id="endereco" type="text" placeholder="Rua, número, bairro">
+      <h3>Endereço de entrega</h3>
+
+      <label for="rua">Rua</label>
+      <input id="rua" type="text" placeholder="Ex: Rua x">
+
+      <label for="numero">Número</label>
+      <input id="numero" type="number" placeholder="Ex: 000" inputmode="numeric">
+
+      <label for="bairro">Bairro</label>
+      <input id="bairro" type="text" placeholder="Ex: Centro">
+
+      <label for="cidade">Cidade</label>
+      <input id="cidade" type="text" placeholder="Ex: Curitiba">
+
+      <label for="estado">Estado</label>
+      <select id="estado">
+        <option value="">Selecione o estado</option>
+        <option value="PR">PR</option>       
+        <option value="MG">MG</option>
+        <!-- se quiser depois colocamos todos -->
+      </select>
 
       <!-- Promoções -->
       <div class="promocoes">
         <h3>🔥 Promoções Especiais</h3>
 
         <ul>
-          <li>🧀<b>1 Tradicional + 1 Recheado</b> por <b>R$ 59,90</b></li>
-          <li>🧀<b>1 Tradicional + 1 Provolone</b> por <b>R$ 53,90</b></li>
-          <li>🧀<b>4 Recheados</b> por <b>R$ 139,90</b></li>
-          <li>🧀<b>1 Provolone + 1 Recheado</b> por <b>R$ 61,90</b></li>
+          <li>🧀 <b>1kg Pão de Queijo Tradicional + 1kg Pão de Queijo Recheado</b><br>
+            por <b>R$ 59,90</b></li>
+
+          <li>🧀 <b>1kg Pão de Queijo Tradicional + 1kg Biscoito de Provolone</b><br>
+            por <b>R$ 53,90</b></li>
+
+          <li>🧀 <b>4kg de Pães de Queijo Recheados</b><br>
+            por <b>R$ 139,90</b></li>
+
+          <li>🧀 <b>1kg Biscoito de Provolone + 1kg Pão de Queijo Recheado</b><br>
+            por <b>R$ 61,90</b></li>
+
+          <li>⭐ <b>1kg Pão de Queijo Tradicional + 1kg Biscoito de Provolone + 1kg Biscoito 3 Queijos</b><br>
+            por <b>R$ 81,90</b></li>
         </ul>
 
         <p class="promoObs">
           *Promoções aplicadas automaticamente no total 😉
+          *Todas as promoções consideram embalagens de <b>1kg</b>.
+          <br>Pães de queijo e biscoitos são identificados individualmente 😉
         </p>
+
       </div>
 
       <div id="promoAtiva" class="promoAtiva" style="display:none;">
         🎉 Promoção aplicada ao seu pedido!
       </div>
-      
+
       <div id="listaPromocoes" class="listaPromocoes" style="display:none;"></div>
 
       <!-- Pedido -->
       <h3>Pedido</h3>
+      <p style="font-size:14px;color:#555;text-align:center;">
+        📦 Todos os produtos são vendidos em <b>embalagens de 1kg</b>
+      </p>
       <div id="listaItens"></div>
 
       <button class="addBtn" onclick="addItem()">Adicionar Item +</button>
@@ -90,11 +125,23 @@
         </p>
 
         <img src="img/QrCodePix.png" alt="QR Code PIX" class="pix-img">
-      </div>      
+      </div>
 
       <button class="btnEnviar" onclick="enviarPedido()">
         Enviar Pedido
       </button>
+
+      <div class="galeria">
+        <h3>📸 Nossos Produtos</h3>
+        <div class="galeria-grid">
+          <img src="img/Biscoito_3Queijos.jpeg" alt="Biscoito 3 Queijos">
+          <img src="img/Biscoito_Provolone.jpeg" alt="Biscoito Provolone">
+          <img src="img/PQR_Costela.jpeg" alt="Pão de Queijo Recheado Costela">
+          <img src="img/PQR_Frango.jpeg" alt="Pão de Queijo Recheado Frango">
+          <img src="img/PQR_Goiabada.jpeg" alt="Pão de Queijo Recheado Goiabada">
+          <img src="img/PQR_Requeijão.jpeg" alt="Pão de Queijo Recheado Requeijão">
+        </div>
+      </div>
 
       <p id="msg" class="msg"></p>
 
