@@ -15,6 +15,61 @@ const nomesProdutos = {
     "3queijo": "Biscoito 3 Queijos"
 };
 
+const PRODUTOS = {
+    trad: { nome: "Pão de Queijo Tradicional (1kg)", preco: 31.90 },
+    mini: { nome: "Pão de Queijo Mini (1kg)", preco: 31.90 },
+
+    rech_cost: { nome: "Pão de Queijo Recheado de Costela (1kg)", preco: 39.90 },
+    rech_fran: { nome: "Pão de Queijo Recheado de Frango (1kg)", preco: 39.90 },
+    rech_goi: { nome: "Pão de Queijo Recheado de Goiabada (1kg)", preco: 39.90 },
+    rech_req: { nome: "Pão de Queijo Recheado de Requeijão (1kg)", preco: 39.90 },
+
+    provol: { nome: "Biscoito de Provolone (1kg)", preco: 32.90 },
+    "3queijo": { nome: "Biscoito 3 Queijos (1kg)", preco: 35.90 }
+};
+
+const PROMOCOES = {
+    promo_trad_rech: {
+        nome: "1 Tradicional + 1 Recheado",
+        precoCheio: 64.90,
+        precoPromo: 59.90,
+        itens: { trad: 1 },
+        exigeRecheio: 1
+    },
+
+    promo_trad_provol: {
+        nome: "Promoção: 1 Tradicional + 1 Provolone",
+        precoPromo: 53.90,
+        precoCheio: 31.90 + 32.90,
+        itens: { trad: 1, provol: 1 },
+        exigeRecheio: 0
+    },
+
+    promo_4_recheados: {
+        nome: "4 Recheados",
+        precoCheio: 159.60,
+        precoPromo: 139.90,
+        itens: {},
+        exigeRecheio: 4
+    },
+
+    promo_provol_rech: {
+        nome: "Promoção: 1 Provolone + 1 Recheado",
+        precoPromo: 61.90,
+        precoCheio: 32.90 + 39.90,
+        itens: { provol: 1 },
+        exigeRecheio: 1
+    },
+
+    promo_trad_provol_3q: {
+        nome: "Promoção: Tradicional + Provolone + 3 Queijos",
+        precoPromo: 81.90,
+        precoCheio: 31.90 + 32.90 + 35.90,
+        itens: { trad: 1, provol: 1, "3queijo": 1 },
+        exigeRecheio: 0
+    }
+};
+
 window.onload = function () {
 
     // MÁSCARA DE TELEFONE
@@ -32,7 +87,9 @@ function addItem() {
     div.className = "itemRow";
 
     div.innerHTML = `
-            <select class="prod" onchange="calcular()">
+        <div class="campo">
+            <label>Produto ou promoção</label>
+            <select class="prod" onchange="atualizarRecheios(this.closest('.itemRow')); calcular()">
                 <option value="">Selecione seus produtos...</option>
 
                 <option value="trad">Pão de Queijo Tradicional - R$ 31,90</option>
@@ -44,146 +101,139 @@ function addItem() {
 
                 <option value="provol">Biscoito de Provolone - R$ 32,90</option>
                 <option value="3queijo">Biscoito 3 Queijos - R$ 35,90</option>
+
+                <optgroup label="🔥 Promoções">
+                    <option value="promo_trad_rech">Promoção: 1 Tradicional + 1 Recheado – R$ 59,90</option>
+                    <option value="promo_trad_provol">Promoção: 1 Tradicional + 1 Provolone – R$ 53,90</option>
+                    <option value="promo_4_recheados">Promoção: 4 Recheados – R$ 139,90</option>
+                    <option value="promo_provol_rech">Promoção: 1 Provolone + 1 Recheado – R$ 61,90</option>
+                    <option value="promo_trad_provol_3q">Promoção: Tradicional + Provolone + 3 Queijos – R$ 81,90</option>
+                </optgroup>
             </select>
-            <div class="linhaQtde">
-                <input type="number" class="qtde" min="1" inputmode="numeric" pattern="[0-9]*" onchange="calcular()" value="1">
-                <button class="removeBtn" title="Remover item" onclick="this.closest('.itemRow').remove(); calcular();">🗑️</button>
-            </div>`;
+        </div>
+
+        <div class="campo recheios"></div>
+
+        <div class="linhaQtde">
+            <div class="campoQtde">
+                <label>Quantidade</label>
+                <input 
+                    type="number" 
+                    class="qtde" 
+                    min="1" 
+                    inputmode="numeric" 
+                    pattern="[0-9]*" 
+                    value="1" 
+                    onchange="calcular()"
+                >
+            </div>
+
+            <button 
+                class="delBtn" 
+                title="Remover item" 
+                onclick="this.closest('.itemRow').remove(); calcular();"
+            >🗑️</button>
+        </div>
+    `;
 
     document.getElementById("listaItens").appendChild(div);
     calcular();
 }
 
+
+function atualizarRecheios(row) {
+    const prod = row.querySelector(".prod").value;
+    const container = row.querySelector(".recheios");
+    container.innerHTML = "";
+
+    if (!PROMOCOES[prod]?.exigeRecheio) return;
+
+    const qtd = PROMOCOES[prod].exigeRecheio;
+
+    for (let i = 1; i <= qtd; i++) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "campo";
+
+        wrapper.innerHTML = `
+          <label>Recheio ${i}</label>
+          <select class="recheioSelect" onchange="calcular()">
+            <option value="">Escolha o recheio</option>
+            <option value="costela">Costela</option>
+            <option value="frango">Frango</option>
+            <option value="goiabada">Goiabada</option>
+            <option value="requeijao">Requeijão</option>
+          </select>
+        `;
+
+        container.appendChild(wrapper);
+    }
+}
+
+
+function calcularPrecoCheioPromo(promo, row, qtde) {
+    let total = 0;
+
+    // itens fixos da promoção
+    for (let cod in promo.itens) {
+        total += PRODUTOS[cod].preco * promo.itens[cod] * qtde;
+    }
+
+    // recheios escolhidos
+    row.querySelectorAll(".recheioSelect").forEach(sel => {
+        const mapa = {
+            costela: "rech_cost",
+            frango: "rech_fran",
+            goiabada: "rech_goi",
+            requeijao: "rech_req"
+        };
+        const cod = mapa[sel.value];
+        if (cod) total += PRODUTOS[cod].preco * qtde;
+    });
+
+    return total;
+}
+
 // CALCULAR TOTAL + PROMOÇÕES
 function calcular() {
-
-    const PRODUTOS = {
-        "": { nome: "", preco: 0 },
-        trad: { nome: "Tradicional", preco: 31.90 },
-        mini: { nome: "Mini", preco: 31.90 },
-        rech_cost: { nome: "Recheado de Costela", preco: 39.90 },
-        rech_fran: { nome: "Recheado de Frango", preco: 39.90 },
-        rech_goi: { nome: "Recheado de Goiabada", preco: 39.90 },
-        rech_req: { nome: "Recheado de Requeijão", preco: 39.90 },
-        provol: { nome: "Biscoito de Provolone", preco: 32.90 },
-        "3queijo": { nome: "Biscoito 3 Queijos", preco: 35.90 }
-    };
-
-    calculando = true;
-
     let total = 0;
     let economia = 0;
-    let promoAplicada = false;
-
-    let detalhesPromos = [];
-
-    let trad = 0, provol = 0, recheados = 0;
+    let detalhes = [];
 
     document.querySelectorAll(".itemRow").forEach(r => {
         const p = r.querySelector(".prod").value;
         const q = Number(r.querySelector(".qtde").value || 0);
-        if (!p) return;
+        if (!p || q <= 0) return;
 
-        total += PRODUTOS[p].preco * q;
+        if (PROMOCOES[p]) {
+            const promo = PROMOCOES[p];
 
-        if (p === "trad" || p === "mini") trad += q;
-        if (p === "provol") provol += q;
-        if (p.startsWith("rech_")) recheados += q;
+            const precoCheioReal = calcularPrecoCheioPromo(promo, r, q);
+            const precoPromoTotal = promo.precoPromo * q;
+
+            total += precoPromoTotal;
+
+            const desc = precoCheioReal - precoPromoTotal;
+
+            if (desc > 0) {
+                economia += desc;
+
+                detalhes.push({
+                    nome: `${promo.nome} (x${q})`,
+                    valor: desc
+                });
+            }
+        } else if (PRODUTOS[p]) {
+            total += PRODUTOS[p].preco * q;
+        }
     });
 
-    // 1 TRAD + 1 PROVOLONE + 1 3 QUEIJOS
-    while (trad > 0 && provol > 0 && document.querySelectorAll(".prod[value='3queijo']").length > 0) {
-        economia += 18.80;
-        detalhesPromos.push({
-            nome: "1 Tradicional + 1 Provolone + 1 Biscoito 3 Queijos",
-            valor: 18.80
-        });
-
-        trad--;
-        provol--;
-        // reduz 1 unidade de 3 queijos
-        document.querySelectorAll(".itemRow").forEach(r => {
-            if (r.querySelector(".prod").value === "3queijo") {
-                let q = Number(r.querySelector(".qtde").value);
-                if (q > 0) {
-                    r.querySelector(".qtde").value = q - 1;
-                    return;
-                }
-            }
-        });
-
-        promoAplicada = true;
-    }
-
-    // 1 TRAD + 1 RECHEADO
-    while (trad > 0 && recheados > 0) {
-        economia += 11.90;
-        detalhesPromos.push({
-            nome: "1 Tradicional + 1 Recheado",
-            valor: 11.90
-        });
-        trad--; recheados--; promoAplicada = true;
-    }
-
-    // 1 TRAD + 1 PROVOLONE
-    while (trad > 0 && provol > 0) {
-        economia += 10.90;
-        detalhesPromos.push({
-            nome: "1 Tradicional + 1 Provolone",
-            valor: 10.90
-        });
-        trad--; provol--; promoAplicada = true;
-    }
-
-    // 4 RECHEADOS
-    while (recheados >= 4) {
-        const desc = (39.90 * 4 - 139.90);
-        economia += desc;
-        detalhesPromos.push({
-            nome: "4 Recheados",
-            valor: desc
-        });
-        recheados -= 4;
-        promoAplicada = true;
-    }
-
-    // 1 PROVOLONE + 1 RECHEADO
-    while (provol > 0 && recheados > 0) {
-        economia += 10.90;
-        detalhesPromos.push({
-            nome: "1 Provolone + 1 Recheado",
-            valor: 10.90
-        });
-        provol--; recheados--; promoAplicada = true;
-    }
-
-    total -= economia;
-
     document.getElementById("total").innerText = `R$ ${total.toFixed(2)}`;
-    document.getElementById("promoAtiva").style.display = promoAplicada ? "block" : "none";
 
-    // ECONOMIA TOTAL
     const econ = document.getElementById("economia");
     econ.style.display = economia > 0 ? "inline-block" : "none";
     econ.innerText = `💚 Economizou R$ ${economia.toFixed(2)}`;
 
-    // LISTA DE PROMOÇÕES
-    const lista = document.getElementById("listaPromocoes");
-    if (detalhesPromos.length > 0) {
-        lista.style.display = "block";
-        lista.innerHTML = `<h4>Descontos aplicados</h4>` +
-            detalhesPromos.map(p => `
-        <div class="promoLinha">
-          <span>✔ ${p.nome}</span>
-          <span class="promoValor">- R$ ${p.valor.toFixed(2)}</span>
-        </div>
-      `).join("");
-    } else {
-        lista.style.display = "none";
-        lista.innerHTML = "";
-    }
-
-    calculando = false;
+    renderizarPromos(detalhes);
 }
 
 function mostrarTelaFinal() {
@@ -226,6 +276,25 @@ function mostrarTelaFinal() {
     };
 }
 
+function renderizarPromos(detalhes) {
+    const lista = document.getElementById("listaPromocoes");
+
+    if (detalhes.length === 0) {
+        lista.style.display = "none";
+        lista.innerHTML = "";
+        return;
+    }
+
+    lista.style.display = "block";
+    lista.innerHTML = `<h4>🎉 Promoções aplicadas</h4>` +
+        detalhes.map(p => `
+      <div class="promoLinha">
+        <span>✔ ${p.nome}</span>
+        <span class="promoValor">- R$ ${p.valor.toFixed(2)}</span>
+      </div>
+    `).join("");
+}
+
 function resetFormulario() {
     document.getElementById("nome").value = "";
     document.getElementById("telefone").value = "";
@@ -252,6 +321,8 @@ async function enviarPedido() {
         const bairro = document.getElementById("bairro").value.trim();
         const cidade = document.getElementById("cidade").value.trim();
         const estado = document.getElementById("estado").value.trim();
+        let erroRecheio = false;
+
 
         if (calculando) {
             alert("⏳ Aguarde o cálculo do pedido.");
@@ -273,6 +344,22 @@ async function enviarPedido() {
             document.getElementById("overlayLoader").style.display = "none";
             return;
         }
+        document.querySelectorAll(".itemRow").forEach(row => {
+            const prod = row.querySelector(".prod").value;
+
+            if (PROMOCOES[prod]?.exigeRecheio) {
+                const recheios = row.querySelectorAll(".recheioSelect");
+                recheios.forEach(r => {
+                    if (!r.value) erroRecheio = true;
+                });
+            }
+        });
+
+        if (erroRecheio) {
+            alert("⚠️ Por favor, escolha todos os recheios das promoções.");
+            document.getElementById("overlayLoader").style.display = "none";
+            return;
+        }
 
         let itens = [];
         let listaTexto = "";
@@ -281,14 +368,43 @@ async function enviarPedido() {
         ${cidade} - ${estado}`;
 
         document.querySelectorAll(".itemRow").forEach(r => {
-            let prod = r.querySelector(".prod").value;
-            let qtde = r.querySelector(".qtde").value;
+            const prod = r.querySelector(".prod").value;
+            const qtde = Number(r.querySelector(".qtde").value);
 
-            itens.push({ produto: prod, qtde });
+            if (PROMOCOES[prod]) {
+                const promo = PROMOCOES[prod];
 
-            const nomeProduto = nomesProdutos[prod] || prod;
-            listaTexto += `• ${nomeProduto} - ${qtde} un.\n`;
+                // itens fixos da promoção
+                Object.entries(promo.itens).forEach(([cod, qtd]) => {
+                    itens.push({ produto: cod, qtde: qtd * qtde });
+
+                    const nomeProduto = nomesProdutos[cod];
+                    listaTexto += `• ${nomeProduto} - ${qtd * qtde} un.\n`;
+                });
+
+                // recheios escolhidos
+                r.querySelectorAll(".recheioSelect").forEach(sel => {
+                    const mapa = {
+                        costela: "rech_cost",
+                        frango: "rech_fran",
+                        goiabada: "rech_goi",
+                        requeijao: "rech_req"
+                    };
+
+                    const cod = mapa[sel.value];
+                    itens.push({ produto: cod, qtde: 1 * qtde });
+
+                    listaTexto += `• ${nomesProdutos[cod]} - ${1 * qtde} un.\n`;
+                });
+
+            } else {
+                itens.push({ produto: prod, qtde });
+
+                const nomeProduto = nomesProdutos[prod] || prod;
+                listaTexto += `• ${nomeProduto} - ${qtde} un.\n`;
+            }
         });
+
 
         let total = document.getElementById("total").innerText;
 
@@ -301,9 +417,9 @@ async function enviarPedido() {
 
         // WHATSAPP ORGANIZADO
         const msg =
-            "%F0%9F%93%A6%20Segue%20Meu%20Pedido!%0A%0A%F0%9F%91%A4%20Nome%3A%20"+nome+"%0A%F0%9F%93%B1%20Telefone%3A%20"+telefone+"%0A%F0%9F%8F%A0%20Endere%C3%A7o%3A%20"+enderecoCompleto+"%0A%0A%F0%9F%9B%92%20Itens%3A%0A"+itens+"%0A%0A%F0%9F%92%B0%20Total%3A%20"+total+"%0A%0AObrigado!";
+            "%F0%9F%93%A6%20Segue%20Meu%20Pedido!%0A%0A%F0%9F%91%A4%20Nome%3A%20" + nome + "%0A%F0%9F%93%B1%20Telefone%3A%20" + telefone + "%0A%F0%9F%8F%A0%20Endere%C3%A7o%3A%20" + enderecoCompleto + "%0A%0A%F0%9F%9B%92%20Itens%3A%0A" + listaTexto + "%0A%0A%F0%9F%92%B0%20Total%3A%20" + total + "%0A%0AObrigado!";
 
-        const url = `https://wa.me/5531998169728?text=${encodeURIComponent(msg)}`;
+        const url = `https://wa.me/5531998169728?text=${msg}`;
         window.open(url, "_blank");
 
         document.getElementById("overlayLoader").style.display = "none";
