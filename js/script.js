@@ -99,16 +99,16 @@ function addItem() {
                     <option value="promo_provol_rech">Promoção: 1 Provolone + 1 Recheado – R$ 61,90</option>
                     <option value="promo_trad_provol_3q">Promoção: Tradicional + Provolone + 3 Queijos – R$ 81,90</option>
                 </optgroup>
-
-                <option value="trad">Pão de Queijo Tradicional - R$ 31,90</option>
-                <option value="mini">Pão de Queijo Mini - R$ 31,90</option>
-                <option value="rech_cost">Pão de Queijo Recheado de Costela - R$ 39,90</option>
-                <option value="rech_fran">Pão de Queijo Recheado de Frango - R$ 39,90</option>
-                <option value="rech_goi">Pão de Queijo Recheado de Goiabada - R$ 39,90</option>
-                <option value="rech_req">Pão de Queijo Recheado de Requeijão - R$ 39,90</option>
-                <option value="provol">Biscoito de Provolone - R$ 32,90</option>
-                <option value="3queijo">Biscoito 3 Queijos - R$ 35,90</option>
-               
+                <optgroup label="🧀 Pacotes avulsos">
+                    <option value="trad">Pão de Queijo Tradicional - R$ 31,90</option>
+                    <option value="mini">Pão de Queijo Mini - R$ 31,90</option>
+                    <option value="rech_cost">Pão de Queijo Recheado de Costela - R$ 39,90</option>
+                    <option value="rech_fran">Pão de Queijo Recheado de Frango - R$ 39,90</option>
+                    <option value="rech_goi">Pão de Queijo Recheado de Goiabada - R$ 39,90</option>
+                    <option value="rech_req">Pão de Queijo Recheado de Requeijão - R$ 39,90</option>
+                    <option value="provol">Biscoito de Provolone - R$ 32,90</option>
+                    <option value="3queijo">Biscoito 3 Queijos - R$ 35,90</option>
+               </optgroup>
             </select>
         </div>
 
