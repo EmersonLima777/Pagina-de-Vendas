@@ -213,6 +213,20 @@
       margin-top: 20px;
     }
 
+    .promocao {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .promocao:hover .item {
+      transform: translateY(-4px);
+      transition: 0.2s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     .promocoes {
       background: #fff8e1;
       border: 1px dashed #f0ad4e;
@@ -535,5 +549,5 @@
       .galeria-grid {
         grid-template-columns: repeat(1, 1fr);
       }
-     
+
     }
