@@ -535,8 +535,5 @@
       .galeria-grid {
         grid-template-columns: repeat(1, 1fr);
       }
-
-      .galeria-grid img {
-        height: 200px;
-      }
+     
     }
