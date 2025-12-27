@@ -307,6 +307,13 @@ function resetFormulario() {
     document.getElementById("total").innerText = "R$ 0,00";
 }
 
+function copiarPix() {
+  const chave = document.getElementById("pixKey").innerText;
+  navigator.clipboard.writeText(chave).then(() => {
+    alert("✅ Chave PIX copiada! Abra seu app do banco e cole.");
+  });
+}
+
 // ENVIAR PEDIDO
 async function enviarPedido() {
     document.getElementById("overlayLoader").style.display = "flex"
