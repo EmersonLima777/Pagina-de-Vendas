@@ -124,7 +124,7 @@ function addItem() {
                     inputmode="numeric" 
                     pattern="[0-9]*" 
                     value="1" 
-                    onchange="calcular()"
+                    onchange="atualizarRecheios(this.closest('.itemRow')); calcular()"
                 >
             </div>
 
