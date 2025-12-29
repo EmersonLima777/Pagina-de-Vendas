@@ -148,9 +148,12 @@ function atualizarRecheios(row) {
 
     if (!PROMOCOES[prod]?.exigeRecheio) return;
 
-    const qtd = PROMOCOES[prod].exigeRecheio;
+    const qtdPromo = PROMOCOES[prod].exigeRecheio;
+    const qtde = Number(row.querySelector(".qtde")?.value || 1);
 
-    for (let i = 1; i <= qtd; i++) {
+    const totalRecheios = qtdPromo * qtde;
+
+    for (let i = 1; i <= totalRecheios; i++) {
         const wrapper = document.createElement("div");
         wrapper.className = "campo";
 
@@ -170,12 +173,13 @@ function atualizarRecheios(row) {
 }
 
 
-function calcularPrecoCheioPromo(promo, row, qtde) {
+
+function calcularPrecoCheioPromo(promo, row) {
     let total = 0;
 
     // itens fixos da promoção
     for (let cod in promo.itens) {
-        total += PRODUTOS[cod].preco * promo.itens[cod] * qtde;
+        total += PRODUTOS[cod].preco * promo.itens[cod];
     }
 
     // recheios escolhidos
@@ -187,8 +191,9 @@ function calcularPrecoCheioPromo(promo, row, qtde) {
             requeijao: "rech_req"
         };
         const cod = mapa[sel.value];
-        if (cod) total += PRODUTOS[cod].preco * qtde;
+        if (cod) total += PRODUTOS[cod].preco;
     });
+
 
     return total;
 }
@@ -308,10 +313,10 @@ function resetFormulario() {
 }
 
 function copiarPix() {
-  const chave = document.getElementById("pixKey").innerText;
-  navigator.clipboard.writeText(chave).then(() => {
-    alert("✅ Chave PIX copiada! Abra seu app do banco e cole.");
-  });
+    const chave = document.getElementById("pixKey").innerText;
+    navigator.clipboard.writeText(chave).then(() => {
+        alert("✅ Chave PIX copiada! Abra seu app do banco e cole.");
+    });
 }
 
 // ENVIAR PEDIDO
@@ -390,6 +395,8 @@ async function enviarPedido() {
                 });
 
                 // recheios escolhidos
+                let contadorRecheios = {};
+
                 r.querySelectorAll(".recheioSelect").forEach(sel => {
                     const mapa = {
                         costela: "rech_cost",
@@ -399,9 +406,16 @@ async function enviarPedido() {
                     };
 
                     const cod = mapa[sel.value];
-                    itens.push({ produto: cod, qtde: 1 * qtde });
+                    if (!cod) return;
 
-                    listaTexto += `• ${nomesProdutos[cod]} - ${1 * qtde} un.\n`;
+                    contadorRecheios[cod] = (contadorRecheios[cod] || 0) + 1;
+                });
+
+                // agora envia somado
+                Object.entries(contadorRecheios).forEach(([cod, qtd]) => {
+                    itens.push({ produto: cod, qtde: qtd });
+
+                    listaTexto += `• ${nomesProdutos[cod]} - ${qtd} un.\n`;
                 });
 
             } else {
