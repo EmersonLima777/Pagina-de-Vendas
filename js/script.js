@@ -428,19 +428,25 @@ async function enviarPedido() {
 
 
         let total = document.getElementById("total").innerText;
-
+        const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+        const WHATSAPP_NUMBER = "5500000000000"; // DDD + numero, sem +
         // ENVIO PARA APPS SCRIPT
-        fetch("https://script.google.com/macros/s/AKfycbzKME9QBU6zCLcQWhwUCBs5s7oaa6MqAbFHPePYAJPgQ9_iVLmhW4Tj0GsPqpWdMhCp/exec", {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ nome, telefone, rua, numero, bairro, cidade, estado, itens, total })
-        });
+        try {
+          await fetch(YOUR_APPS_SCRIPT_WEB_APP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ nome, telefone, rua, numero, bairro, cidade, estado, itens, total })
+            });
+        } catch(e) {
+          alert("Erro ao salvar pedido, tente novamente.");
+          return;
+        }
 
         // WHATSAPP ORGANIZADO
         const msg =
             "%F0%9F%93%A6%20Segue%20Meu%20Pedido!%0A%0A%F0%9F%91%A4%20Nome%3A%20" + nome + "%0A%F0%9F%93%B1%20Telefone%3A%20" + telefone + "%0A%F0%9F%8F%A0%20Endere%C3%A7o%3A%20" + enderecoCompleto + "%0A%0A%F0%9F%9B%92%20Itens%3A%0A" + listaTexto + "%0A%0A%F0%9F%92%B0%20Total%3A%20" + total + "%0A%0AObrigado!";
 
-        const url = `https://wa.me/5531998169728?text=${msg}`;
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
         window.open(url, "_blank");
 
         document.getElementById("overlayLoader").style.display = "none";
