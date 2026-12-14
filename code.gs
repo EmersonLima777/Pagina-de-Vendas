@@ -2,7 +2,7 @@ function doPost(e) {
     try {
         Logger.log("Chegou no doPost");
 
-        const ss = SpreadsheetApp.openById("1pDX0q1TMQuzhllw9rvjPg-Rbz5WQnb6koDQRhm0PfLQ");
+        const ss = SpreadsheetApp.openById("SHEET_ID");
         const sh = ss.getSheetByName("Pedidos");
         let quantTradicional = 0;
         let quantMini = 0;
