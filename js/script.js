@@ -432,7 +432,7 @@ async function enviarPedido() {
         const WHATSAPP_NUMBER = "5500000000000"; // DDD + numero, sem +
         // ENVIO PARA APPS SCRIPT
         try {
-          await fetch(YOUR_APPS_SCRIPT_WEB_APP_URL, {
+          await fetch(APPS_SCRIPT_URL, {
                 method: "POST",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify({ nome, telefone, rua, numero, bairro, cidade, estado, itens, total })
